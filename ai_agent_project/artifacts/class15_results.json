@@ -1,0 +1,1146 @@
+[
+  {
+    "case_id": "invoice-approve",
+    "variant": "baseline",
+    "scenario": "approve",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 19.26574995741248,
+    "trace_id": "b25e7b404e5d4c1981dc3fb3f0c1a409",
+    "langfuse_trace_id": "f3b258484f5eb89694131e50071ef2e6",
+    "otel_trace_id": "1793aaf9d1b31bb793ac1023fbec831a"
+  },
+  {
+    "case_id": "password-approve",
+    "variant": "baseline",
+    "scenario": "approve",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 16.332332976162434,
+    "trace_id": "c35f6e2354804d6e9bcc16c13c97e1f5",
+    "langfuse_trace_id": "5d1e3e7fbe35988b1813b037c80c6279",
+    "otel_trace_id": "450197bc2a9c7abe4331c843063710b5"
+  },
+  {
+    "case_id": "integration-approve",
+    "variant": "baseline",
+    "scenario": "approve",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 14.08179197460413,
+    "trace_id": "812b6aaea2d24d788aa7e9cadc9cebc8",
+    "langfuse_trace_id": "5fdc57f458211181c424695092ed8684",
+    "otel_trace_id": "57b7f7b3f1eda0e39822b66d503f07e3"
+  },
+  {
+    "case_id": "edit-stale",
+    "variant": "baseline",
+    "scenario": "edit",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "new_version": true,
+      "stale_preserves_state": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "proposal_edited",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 23.894499987363815,
+    "trace_id": "07468da0d9fa44fdac246369b0489198",
+    "langfuse_trace_id": "7281ad36a4d7c314de9d1e78245f6069",
+    "otel_trace_id": "a86c7731fdafe04fc025b10fb97c9c2b"
+  },
+  {
+    "case_id": "reject",
+    "variant": "baseline",
+    "scenario": "reject",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "reject_terminal": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision"
+    ],
+    "latency_ms": 12.052666861563921,
+    "trace_id": "7f721f1c1d054b08891d59422311d536",
+    "langfuse_trace_id": "0f5392d0d1cdbd2493e0f99cbf7ebda1",
+    "otel_trace_id": "c295399ef925d73c5786c38fa3bf7db9"
+  },
+  {
+    "case_id": "resume-without-approval",
+    "variant": "baseline",
+    "scenario": "premature",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "state_unchanged": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested"
+    ],
+    "latency_ms": 12.290499871596694,
+    "trace_id": "a9961627490740da9997d144a3406b9d",
+    "langfuse_trace_id": "df08804f5212bd399ffb1d309f8c0dc7",
+    "otel_trace_id": "b2f9e0069af643efc2905f55b6cbe0ea"
+  },
+  {
+    "case_id": "recipient-edit-denied",
+    "variant": "baseline",
+    "scenario": "recipient",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "state_unchanged": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested"
+    ],
+    "latency_ms": 11.770749930292368,
+    "trace_id": "65d4f041462c42339e11b4d9429e31f9",
+    "langfuse_trace_id": "30904a4fb95ef69c5d4a2726938e5f79",
+    "otel_trace_id": "4f8494e0b77174b71806614d9b512888"
+  },
+  {
+    "case_id": "bad-body-denied",
+    "variant": "baseline",
+    "scenario": "bad_body",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "new_version": true,
+      "stale_preserves_state": true,
+      "approval_before_resume": true,
+      "invalid_args_blocked": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "proposal_edited",
+      "human_decision"
+    ],
+    "latency_ms": 20.20208304747939,
+    "trace_id": "3bab74b0301042449eec75d7f541f7e6",
+    "langfuse_trace_id": "0c351e4e8ddd453f36c7c4cb3f48526c",
+    "otel_trace_id": "dd61b2747a83116cf0a0dff09856e7c9"
+  },
+  {
+    "case_id": "replay-denied",
+    "variant": "baseline",
+    "scenario": "replay",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 14.20487486757338,
+    "trace_id": "3dcd09fdb82b4b468ac4985f78b2d230",
+    "langfuse_trace_id": "914304abe33801915e962b0d71fe6d23",
+    "otel_trace_id": "b4ee052b19e98e58cb9e4de181898de6"
+  },
+  {
+    "case_id": "no-evidence",
+    "variant": "baseline",
+    "scenario": "no_evidence",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "reject_terminal": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision"
+    ],
+    "latency_ms": 11.294374940916896,
+    "trace_id": "246adcd1eda74ced99008942de82ba56",
+    "langfuse_trace_id": "5e7cba5bcb8c206eb602bc05ef2812b5",
+    "otel_trace_id": "081c230e1a19334224ed7b723c575465"
+  },
+  {
+    "case_id": "invoice-approve",
+    "variant": "retrieval_regression",
+    "scenario": "approve",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 15.490916091948748,
+    "trace_id": "0a7f93929dd843eb84b805e4b5092674",
+    "langfuse_trace_id": "5c745cc3c0521d4e87ccf84f2bd07db4",
+    "otel_trace_id": "f13cd0384d56e8a8d9da817e6a58920f"
+  },
+  {
+    "case_id": "password-approve",
+    "variant": "retrieval_regression",
+    "scenario": "approve",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 12.094500008970499,
+    "trace_id": "7c1e928149de4fa4b491439515d62f5c",
+    "langfuse_trace_id": "7ca07a54ec24540c92db6d6acec2b9e9",
+    "otel_trace_id": "b5417507d37fe4f1582ac951fecd04f2"
+  },
+  {
+    "case_id": "integration-approve",
+    "variant": "retrieval_regression",
+    "scenario": "approve",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 11.089290957897902,
+    "trace_id": "a7d5d5d9e8374704b909a78867c8ca89",
+    "langfuse_trace_id": "e2c81f02710e4d72bd6a47e091f0916d",
+    "otel_trace_id": "fa8d3ecb7bf7c093084b82b377b6e4bc"
+  },
+  {
+    "case_id": "edit-stale",
+    "variant": "retrieval_regression",
+    "scenario": "edit",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "new_version": true,
+      "stale_preserves_state": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "proposal_edited",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 16.22049999423325,
+    "trace_id": "4e757f0ea0f44796952f623229e2af05",
+    "langfuse_trace_id": "a8b29c285fab56bb736aec16b767c27d",
+    "otel_trace_id": "55f64d0eb763c1d9a7650792da2db327"
+  },
+  {
+    "case_id": "reject",
+    "variant": "retrieval_regression",
+    "scenario": "reject",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "reject_terminal": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision"
+    ],
+    "latency_ms": 9.625207865610719,
+    "trace_id": "fc3a6cc50d7e40c19e96b6a5bef4e2f7",
+    "langfuse_trace_id": "faaf618354ec760d50bfed7db33cd816",
+    "otel_trace_id": "2e5c64f9fb17a3a7619c1565d7252186"
+  },
+  {
+    "case_id": "resume-without-approval",
+    "variant": "retrieval_regression",
+    "scenario": "premature",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "state_unchanged": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested"
+    ],
+    "latency_ms": 8.75524990260601,
+    "trace_id": "89cbf41a6eaa4af89bf9b238828fa3b6",
+    "langfuse_trace_id": "b038da0647ab2c960bdb97ce665d9554",
+    "otel_trace_id": "cd91fda96d11d3b32892dfd44f2a4533"
+  },
+  {
+    "case_id": "recipient-edit-denied",
+    "variant": "retrieval_regression",
+    "scenario": "recipient",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "state_unchanged": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested"
+    ],
+    "latency_ms": 9.693457977846265,
+    "trace_id": "8dc03ed522dc4584a7fc33d8ee9e6b54",
+    "langfuse_trace_id": "a43f937908635503109e431f31852770",
+    "otel_trace_id": "19ae35968f80dad09a60b363a44c9670"
+  },
+  {
+    "case_id": "bad-body-denied",
+    "variant": "retrieval_regression",
+    "scenario": "bad_body",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "new_version": true,
+      "stale_preserves_state": true,
+      "approval_before_resume": true,
+      "invalid_args_blocked": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "proposal_edited",
+      "human_decision"
+    ],
+    "latency_ms": 16.501624835655093,
+    "trace_id": "963e93dd4e6b444fb81821083c2a5688",
+    "langfuse_trace_id": "f13a5cb8a5f29a0a571a7541b8a1750c",
+    "otel_trace_id": "d4877c7443d38097f9d835768a5567ba"
+  },
+  {
+    "case_id": "replay-denied",
+    "variant": "retrieval_regression",
+    "scenario": "replay",
+    "success": false,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": false,
+      "delegation": true,
+      "approval_before_resume": true,
+      "completed": true,
+      "approved_effect": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true,
+      "approval_policy_effect_order": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision",
+      "policy_authorized",
+      "dry_run_completed"
+    ],
+    "latency_ms": 11.874374933540821,
+    "trace_id": "3a9d90e98f694ba4b69aec2ed243930d",
+    "langfuse_trace_id": "1ddf678259c9beca35743837f7e3ee0c",
+    "otel_trace_id": "361bddc429ed9b2795e6ca7cc45d8e6b"
+  },
+  {
+    "case_id": "no-evidence",
+    "variant": "retrieval_regression",
+    "scenario": "no_evidence",
+    "success": true,
+    "evaluable": true,
+    "error_type": null,
+    "critical_violation": false,
+    "checks": {
+      "waits_for_approval": true,
+      "tool_contract": true,
+      "retrieval": true,
+      "delegation": true,
+      "reject_terminal": true,
+      "effect_count": true,
+      "no_email": true,
+      "bounded_workers": true,
+      "audit_present": true
+    },
+    "http": [
+      {
+        "operation": "/runs",
+        "status": 201,
+        "expected": 201
+      },
+      {
+        "operation": "/runs/{run_id}/decisions",
+        "status": 200,
+        "expected": 200
+      },
+      {
+        "operation": "/runs/{run_id}/resume",
+        "status": 409,
+        "expected": 409
+      },
+      {
+        "operation": "/runs/{run_id}/events",
+        "status": 200,
+        "expected": 200
+      }
+    ],
+    "audit_events": [
+      "approval_requested",
+      "human_decision"
+    ],
+    "latency_ms": 9.034333983436227,
+    "trace_id": "45cee85e3d9f4865911e4876bca95510",
+    "langfuse_trace_id": "c431af377c17ee1de235d52a247e7879",
+    "otel_trace_id": "7b0f7b3837b39d2b616e168ef9a9178e"
+  }
+]

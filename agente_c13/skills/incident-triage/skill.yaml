@@ -1,0 +1,15 @@
+name: incident-triage
+version: 1.0.0
+description: Clasificar incidentes de soporte, prioridad y escalamiento sin inventar información.
+activation_hints:
+  - bloqueo operativo
+  - no puedo ingresar
+  - error del portal
+instructions_file: instructions.md
+examples_file: examples.json
+resources:
+  - resources/prioridades.md
+allowed_tools:
+  - classify_triage
+  - lookup_ticket
+output_schema: WorkerResult

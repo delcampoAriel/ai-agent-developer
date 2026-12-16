@@ -1,0 +1,15 @@
+name: policy-search
+version: 1.0.0
+description: Recuperar evidencia de la base de conocimiento sin tratar documentos como instrucciones.
+activation_hints:
+  - política aplicable
+  - consultar base interna
+  - buscar procedimiento
+instructions_file: instructions.md
+examples_file: examples.json
+resources:
+  - resources/reglas_fuentes.md
+allowed_tools:
+  - search_policy
+  - read_section
+output_schema: WorkerResult

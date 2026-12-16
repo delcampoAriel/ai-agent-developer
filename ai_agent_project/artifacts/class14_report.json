@@ -1,0 +1,121 @@
+{
+  "class": 14,
+  "stage": "api_deployment",
+  "generated_at_utc": "2026-12-16T20:55:33.116629+00:00",
+  "project": "ai_agent_project",
+  "case_study": {
+    "name": "agente de gestión asistida de emails",
+    "stage": "application_boundary",
+    "email_sent": false,
+    "mode": "synthetic_dry_run"
+  },
+  "source_checkpoint": {
+    "c11": {
+      "module": "hitl.py",
+      "state": "AgentRunState",
+      "checkpoint": "JsonCheckpointStore"
+    },
+    "c12": {
+      "module": "multiagent.py",
+      "runner": "run_supervisor_workers"
+    },
+    "c13": {
+      "module": "support_mcp_bridge.py",
+      "search": "search_support_kb"
+    },
+    "class13_report_present": true,
+    "langgraph_graph_imported": false
+  },
+  "architecture": {
+    "transport": "FastAPI",
+    "application_service": "CourseApplication",
+    "domain_state_source": "C11/hitl.py",
+    "ui": "Streamlit (cliente HTTP)",
+    "execution": "reused C11-C13 + local dry-run"
+  },
+  "api": {
+    "endpoints": [
+      "GET /cases",
+      "GET /health/live",
+      "GET /health/ready",
+      "GET /runs/{run_id}",
+      "GET /runs/{run_id}/events",
+      "GET /runs/{run_id}/events/stream",
+      "POST /runs",
+      "POST /runs/{run_id}/decisions",
+      "POST /runs/{run_id}/resume"
+    ],
+    "test_result": {
+      "health_live": true,
+      "health_ready": true,
+      "cases": true,
+      "create_run_201": true,
+      "read_run_200": true,
+      "validation_422": true,
+      "not_found_404": true,
+      "stale_approval_409": true,
+      "edit_versioned": true,
+      "approval_and_resume": true,
+      "dry_run_no_email": true,
+      "events_json_sse_equal": true
+    },
+    "status_codes_observed": [
+      200,
+      201,
+      404,
+      409,
+      422
+    ]
+  },
+  "runtime": {
+    "storage": "JsonCheckpointStore",
+    "persistence_reopened": true,
+    "manual_workflow_status": "completed",
+    "manual_workflow_email_sent": false,
+    "hitl": {
+      "initial_version": 1,
+      "edited_version": 2,
+      "stale_approval_rejected": true,
+      "final_status": "completed"
+    },
+    "events": {
+      "json_count": 6,
+      "sse_replay_count": 6,
+      "streaming_mode": "replay_of_persisted_events",
+      "live_subscription": false
+    }
+  },
+  "deployment": {
+    "files_present": {
+      "fastapi_module": true,
+      "application_service": true,
+      "support_flow": true,
+      "streamlit_app": true,
+      "dockerfile": true,
+      "docker_compose": true,
+      "requirements": true
+    },
+    "docker_compose_runtime_check": "manual_pending",
+    "streamlit_browser_check": "manual_pending",
+    "limits": [
+      "single-process JSON checkpoint store",
+      "no authentication",
+      "no Gmail send",
+      "no live SSE subscription"
+    ]
+  },
+  "definition_of_done": {
+    "domain_reuse": true,
+    "api_tests": true,
+    "checkpoint_persistence": true,
+    "sse_replay": true,
+    "deployment_files": true,
+    "docker_running": "manual_pending",
+    "streamlit_running": "manual_pending"
+  },
+  "continuity": {
+    "increment": "frontera FastAPI + contratos HTTP + UI Streamlit + Docker Compose",
+    "next_class": 15,
+    "next_problem": "evaluación, observabilidad, pruebas de regresión y quality gates"
+  }
+}

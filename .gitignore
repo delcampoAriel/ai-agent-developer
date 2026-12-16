@@ -5,3 +5,12 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Archivos generados al ejecutar los notebooks
+.pytest_cache/
+.ipynb_checkpoints/
+ai_agent_project/runtime/
+ai_agent_project/data/class1*_*
+ai_agent_project/data/embedding_cache*.json
+ai_agent_project/data/qdrant/
+.qdrant_clase06/

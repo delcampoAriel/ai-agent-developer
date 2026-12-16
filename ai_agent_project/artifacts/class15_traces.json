@@ -1,0 +1,3286 @@
+[
+  {
+    "case_id": "invoice-approve",
+    "variant": "baseline",
+    "trace_id": "b25e7b404e5d4c1981dc3fb3f0c1a409",
+    "langfuse_trace_id": "f3b258484f5eb89694131e50071ef2e6",
+    "otel_trace_id": "1793aaf9d1b31bb793ac1023fbec831a",
+    "spans": [
+      {
+        "span_id": "af9ce261b6524524",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.5856659263372421,
+        "status": "ok",
+        "attrs": {
+          "case_id": "invoice-approve",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 19.851415883749723,
+        "duration_ms": 19.26574995741248
+      },
+      {
+        "span_id": "09a6ec822d8645b8",
+        "parent_id": "af9ce261b6524524",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 4.725666018202901,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 9.123832918703556,
+        "duration_ms": 4.398166900500655
+      },
+      {
+        "span_id": "a1b9265bd7794ae3",
+        "parent_id": "09a6ec822d8645b8",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 6.091374903917313,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 7.608124986290932,
+        "duration_ms": 1.516750082373619
+      },
+      {
+        "span_id": "14fc6ebc794e462d",
+        "parent_id": "a1b9265bd7794ae3",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 6.331291049718857,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 6.503457901999354,
+        "duration_ms": 0.17216685228049755
+      },
+      {
+        "span_id": "dc8544a1344d4039",
+        "parent_id": "a1b9265bd7794ae3",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 6.539291003718972,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 7.202999899163842,
+        "duration_ms": 0.66370889544487
+      },
+      {
+        "span_id": "cb8ee7fdb2844571",
+        "parent_id": "dc8544a1344d4039",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 6.7218749318271875,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 7.05154100432992,
+        "duration_ms": 0.3296660725027323
+      },
+      {
+        "span_id": "9de4a9dda2df4e24",
+        "parent_id": "a1b9265bd7794ae3",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 7.327415980398655,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 7.507540984079242,
+        "duration_ms": 0.18012500368058681
+      },
+      {
+        "span_id": "b8699ac85d0242a2",
+        "parent_id": "af9ce261b6524524",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 9.165500057861209,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 13.571999967098236,
+        "duration_ms": 4.406499909237027
+      },
+      {
+        "span_id": "9734f40bd20947be",
+        "parent_id": "af9ce261b6524524",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 13.611207948997617,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 16.645625000819564,
+        "duration_ms": 3.034417051821947
+      },
+      {
+        "span_id": "d2930d98304f4786",
+        "parent_id": "af9ce261b6524524",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 16.68979087844491,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 18.876333022490144,
+        "duration_ms": 2.1865421440452337
+      }
+    ]
+  },
+  {
+    "case_id": "password-approve",
+    "variant": "baseline",
+    "trace_id": "c35f6e2354804d6e9bcc16c13c97e1f5",
+    "langfuse_trace_id": "5d1e3e7fbe35988b1813b037c80c6279",
+    "otel_trace_id": "450197bc2a9c7abe4331c843063710b5",
+    "spans": [
+      {
+        "span_id": "f6433a2efc5944bc",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.3744999412447214,
+        "status": "ok",
+        "attrs": {
+          "case_id": "password-approve",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 16.706832917407155,
+        "duration_ms": 16.332332976162434
+      },
+      {
+        "span_id": "84f9df4e58184812",
+        "parent_id": "f6433a2efc5944bc",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.3136251363903284,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 6.161290919408202,
+        "duration_ms": 4.847665783017874
+      },
+      {
+        "span_id": "39719e8687d4472d",
+        "parent_id": "84f9df4e58184812",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.7139161247760057,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 4.797165980562568,
+        "duration_ms": 2.083249855786562
+      },
+      {
+        "span_id": "61c49c58a08b4c6b",
+        "parent_id": "39719e8687d4472d",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 3.2832499127835035,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 3.447457915171981,
+        "duration_ms": 0.16420800238847733
+      },
+      {
+        "span_id": "50c71301635f4e41",
+        "parent_id": "39719e8687d4472d",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 3.4822500310838223,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 4.24179108813405,
+        "duration_ms": 0.7595410570502281
+      },
+      {
+        "span_id": "e5307c2c51784e6f",
+        "parent_id": "50c71301635f4e41",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 3.682333044707775,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 4.066457971930504,
+        "duration_ms": 0.38412492722272873
+      },
+      {
+        "span_id": "e603b9433d0a469d",
+        "parent_id": "39719e8687d4472d",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 4.389458103105426,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 4.648915957659483,
+        "duration_ms": 0.2594578545540571
+      },
+      {
+        "span_id": "40e4c634307842c9",
+        "parent_id": "f6433a2efc5944bc",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 6.213291082531214,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.913749923929572,
+        "duration_ms": 4.700458841398358
+      },
+      {
+        "span_id": "f0c59836c56749fd",
+        "parent_id": "f6433a2efc5944bc",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 10.94804098829627,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 13.837124919518828,
+        "duration_ms": 2.889083931222558
+      },
+      {
+        "span_id": "ea7af6a704d14c42",
+        "parent_id": "f6433a2efc5944bc",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 13.870124937966466,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 15.835375059396029,
+        "duration_ms": 1.9652501214295626
+      }
+    ]
+  },
+  {
+    "case_id": "integration-approve",
+    "variant": "baseline",
+    "trace_id": "812b6aaea2d24d788aa7e9cadc9cebc8",
+    "langfuse_trace_id": "5fdc57f458211181c424695092ed8684",
+    "otel_trace_id": "57b7f7b3f1eda0e39822b66d503f07e3",
+    "spans": [
+      {
+        "span_id": "4abcaa32907049a5",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.305958092212677,
+        "status": "ok",
+        "attrs": {
+          "case_id": "integration-approve",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 14.387750066816807,
+        "duration_ms": 14.08179197460413
+      },
+      {
+        "span_id": "dacfd6a710bc45fb",
+        "parent_id": "4abcaa32907049a5",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.141333021223545,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.928499925881624,
+        "duration_ms": 3.787166904658079
+      },
+      {
+        "span_id": "d81a7223e2fc4e68",
+        "parent_id": "dacfd6a710bc45fb",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.228375058621168,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.7182499654591084,
+        "duration_ms": 1.4898749068379402
+      },
+      {
+        "span_id": "a80cf28c3af54742",
+        "parent_id": "d81a7223e2fc4e68",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.4477920960634947,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.60766688734293,
+        "duration_ms": 0.15987479127943516
+      },
+      {
+        "span_id": "50bcf41321804d20",
+        "parent_id": "d81a7223e2fc4e68",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.637708093971014,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.309624968096614,
+        "duration_ms": 0.6719168741255999
+      },
+      {
+        "span_id": "9cbe3e9ea7144962",
+        "parent_id": "50bcf41321804d20",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.7980420272797346,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 3.1497920863330364,
+        "duration_ms": 0.3517500590533018
+      },
+      {
+        "span_id": "4b96567788294dd0",
+        "parent_id": "d81a7223e2fc4e68",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.4204169642180204,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.5934580955654383,
+        "duration_ms": 0.17304113134741783
+      },
+      {
+        "span_id": "56912607e86d410e",
+        "parent_id": "4abcaa32907049a5",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.968042019754648,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 8.034457918256521,
+        "duration_ms": 3.066415898501873
+      },
+      {
+        "span_id": "49c707d9b0a14a1a",
+        "parent_id": "4abcaa32907049a5",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 8.063999935984612,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 11.120500043034554,
+        "duration_ms": 3.056500107049942
+      },
+      {
+        "span_id": "9a6a047fc2864d94",
+        "parent_id": "4abcaa32907049a5",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 11.154042091220617,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 13.422999996691942,
+        "duration_ms": 2.268957905471325
+      }
+    ]
+  },
+  {
+    "case_id": "edit-stale",
+    "variant": "baseline",
+    "trace_id": "07468da0d9fa44fdac246369b0489198",
+    "langfuse_trace_id": "7281ad36a4d7c314de9d1e78245f6069",
+    "otel_trace_id": "a86c7731fdafe04fc025b10fb97c9c2b",
+    "spans": [
+      {
+        "span_id": "022d17c94fd041da",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.5427920259535313,
+        "status": "ok",
+        "attrs": {
+          "case_id": "edit-stale",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 24.437292013317347,
+        "duration_ms": 23.894499987363815
+      },
+      {
+        "span_id": "4e33eff11f39477c",
+        "parent_id": "022d17c94fd041da",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.5192918945103884,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 5.377041874453425,
+        "duration_ms": 3.857749979943037
+      },
+      {
+        "span_id": "4ab7ef22c9ba4f8f",
+        "parent_id": "4e33eff11f39477c",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.85129202529788,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 4.18245792388916,
+        "duration_ms": 1.33116589859128
+      },
+      {
+        "span_id": "4cb8a1135e5e4425",
+        "parent_id": "4ab7ef22c9ba4f8f",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 3.0557499267160892,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 3.2084169797599316,
+        "duration_ms": 0.15266705304384232
+      },
+      {
+        "span_id": "2e2ddc394cb64bc7",
+        "parent_id": "4ab7ef22c9ba4f8f",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 3.237582975998521,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.826916916295886,
+        "duration_ms": 0.5893339402973652
+      },
+      {
+        "span_id": "bd4c0e46e37f4df0",
+        "parent_id": "2e2ddc394cb64bc7",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 3.403124865144491,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 3.7157919723540545,
+        "duration_ms": 0.31266710720956326
+      },
+      {
+        "span_id": "8c4720ae58664999",
+        "parent_id": "4ab7ef22c9ba4f8f",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.934792010113597,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 4.092874936759472,
+        "duration_ms": 0.15808292664587498
+      },
+      {
+        "span_id": "e197b53139914801",
+        "parent_id": "022d17c94fd041da",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 5.417000036686659,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 8.597791893407702,
+        "duration_ms": 3.1807918567210436
+      },
+      {
+        "span_id": "29f19b12dde04f0f",
+        "parent_id": "022d17c94fd041da",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 8.630374912172556,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 10.456041898578405,
+        "duration_ms": 1.8256669864058495
+      },
+      {
+        "span_id": "7e207448f01545f3",
+        "parent_id": "022d17c94fd041da",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 10.486082872375846,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 12.564125005155802,
+        "duration_ms": 2.078042132779956
+      },
+      {
+        "span_id": "432a58d1d54e4479",
+        "parent_id": "022d17c94fd041da",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 12.598417000845075,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 18.32733303308487,
+        "duration_ms": 5.728916032239795
+      },
+      {
+        "span_id": "f6368349089d42d3",
+        "parent_id": "022d17c94fd041da",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 18.35849997587502,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 20.950666861608624,
+        "duration_ms": 2.5921668857336044
+      },
+      {
+        "span_id": "c031eb5c969e4f95",
+        "parent_id": "022d17c94fd041da",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 20.991957979276776,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 23.450957844033837,
+        "duration_ms": 2.458999864757061
+      }
+    ]
+  },
+  {
+    "case_id": "reject",
+    "variant": "baseline",
+    "trace_id": "7f721f1c1d054b08891d59422311d536",
+    "langfuse_trace_id": "0f5392d0d1cdbd2493e0f99cbf7ebda1",
+    "otel_trace_id": "c295399ef925d73c5786c38fa3bf7db9",
+    "spans": [
+      {
+        "span_id": "4c4da2c079064702",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.3601249773055315,
+        "status": "ok",
+        "attrs": {
+          "case_id": "reject",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 12.412791838869452,
+        "duration_ms": 12.052666861563921
+      },
+      {
+        "span_id": "93bf11a373fd4e77",
+        "parent_id": "4c4da2c079064702",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.4316248707473278,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 5.455750040709972,
+        "duration_ms": 4.024125169962645
+      },
+      {
+        "span_id": "187eed3d69de4aad",
+        "parent_id": "93bf11a373fd4e77",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.649041824042797,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 4.288374911993742,
+        "duration_ms": 1.639333087950945
+      },
+      {
+        "span_id": "85221e422536454c",
+        "parent_id": "187eed3d69de4aad",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.920416882261634,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 3.117416985332966,
+        "duration_ms": 0.19700010307133198
+      },
+      {
+        "span_id": "47cbadacc40a4de2",
+        "parent_id": "187eed3d69de4aad",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 3.1749168410897255,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.9599998854100704,
+        "duration_ms": 0.7850830443203449
+      },
+      {
+        "span_id": "bfa024d9cd184514",
+        "parent_id": "47cbadacc40a4de2",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 3.435333026573062,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 3.8433328736573458,
+        "duration_ms": 0.40799984708428383
+      },
+      {
+        "span_id": "faf86379e5114f71",
+        "parent_id": "187eed3d69de4aad",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 4.057375015690923,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 4.198416834697127,
+        "duration_ms": 0.1410418190062046
+      },
+      {
+        "span_id": "7e79b5053fc4406e",
+        "parent_id": "4c4da2c079064702",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 5.494082812219858,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 8.015541825443506,
+        "duration_ms": 2.521459013223648
+      },
+      {
+        "span_id": "ef4724c295be4ec3",
+        "parent_id": "4c4da2c079064702",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 8.049292024224997,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 9.799042018130422,
+        "duration_ms": 1.749749993905425
+      },
+      {
+        "span_id": "d68cdfe2a0384cb3",
+        "parent_id": "4c4da2c079064702",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 9.824707871302962,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 11.559666832908988,
+        "duration_ms": 1.7349589616060257
+      }
+    ]
+  },
+  {
+    "case_id": "resume-without-approval",
+    "variant": "baseline",
+    "trace_id": "a9961627490740da9997d144a3406b9d",
+    "langfuse_trace_id": "df08804f5212bd399ffb1d309f8c0dc7",
+    "otel_trace_id": "b2f9e0069af643efc2905f55b6cbe0ea",
+    "spans": [
+      {
+        "span_id": "0b7f39e310924043",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.3243749961256981,
+        "status": "ok",
+        "attrs": {
+          "case_id": "resume-without-approval",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 12.614874867722392,
+        "duration_ms": 12.290499871596694
+      },
+      {
+        "span_id": "0eb3580054854a50",
+        "parent_id": "0b7f39e310924043",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.0617498774081469,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 5.881624994799495,
+        "duration_ms": 4.819875117391348
+      },
+      {
+        "span_id": "62a4ab2535184d58",
+        "parent_id": "0eb3580054854a50",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.7718329802155495,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 4.506082972511649,
+        "duration_ms": 1.7342499922960997
+      },
+      {
+        "span_id": "b1b52d906a68426d",
+        "parent_id": "62a4ab2535184d58",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 3.073791041970253,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 3.286082996055484,
+        "duration_ms": 0.21229195408523083
+      },
+      {
+        "span_id": "db2f5c2d42504373",
+        "parent_id": "62a4ab2535184d58",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 3.321999916806817,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 4.134166054427624,
+        "duration_ms": 0.8121661376208067
+      },
+      {
+        "span_id": "ed6d1724d7d24b1e",
+        "parent_id": "db2f5c2d42504373",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 3.553332993760705,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 3.9672499988228083,
+        "duration_ms": 0.41391700506210327
+      },
+      {
+        "span_id": "be4b97ac2ca04804",
+        "parent_id": "62a4ab2535184d58",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 4.247375065460801,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 4.408499924466014,
+        "duration_ms": 0.16112485900521278
+      },
+      {
+        "span_id": "b35d525d85134d3a",
+        "parent_id": "0b7f39e310924043",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 5.904040997847915,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 8.052374934777617,
+        "duration_ms": 2.1483339369297028
+      },
+      {
+        "span_id": "64ff0207817344a0",
+        "parent_id": "0b7f39e310924043",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 8.090374991297722,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.05158293992281,
+        "duration_ms": 1.9612079486250877
+      },
+      {
+        "span_id": "b369b7517c1b47dc",
+        "parent_id": "0b7f39e310924043",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 10.103750042617321,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 11.82074984535575,
+        "duration_ms": 1.7169998027384281
+      }
+    ]
+  },
+  {
+    "case_id": "recipient-edit-denied",
+    "variant": "baseline",
+    "trace_id": "65d4f041462c42339e11b4d9429e31f9",
+    "langfuse_trace_id": "30904a4fb95ef69c5d4a2726938e5f79",
+    "otel_trace_id": "4f8494e0b77174b71806614d9b512888",
+    "spans": [
+      {
+        "span_id": "c47e58a97ddf47bc",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.3042081370949745,
+        "status": "ok",
+        "attrs": {
+          "case_id": "recipient-edit-denied",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 12.074958067387342,
+        "duration_ms": 11.770749930292368
+      },
+      {
+        "span_id": "7fe0fd3f75004bdb",
+        "parent_id": "c47e58a97ddf47bc",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.998249975964427,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.423458129167557,
+        "duration_ms": 3.4252081532031298
+      },
+      {
+        "span_id": "125a9a6467404bd7",
+        "parent_id": "7fe0fd3f75004bdb",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.9802500028163195,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.3367921132594347,
+        "duration_ms": 1.3565421104431152
+      },
+      {
+        "span_id": "eb2eae60bfc549d1",
+        "parent_id": "125a9a6467404bd7",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.159917028620839,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.303958171978593,
+        "duration_ms": 0.14404114335775375
+      },
+      {
+        "span_id": "004a5a5912ee4341",
+        "parent_id": "125a9a6467404bd7",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.333875047042966,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 2.992333145812154,
+        "duration_ms": 0.6584580987691879
+      },
+      {
+        "span_id": "a02d2fd937cf4c99",
+        "parent_id": "004a5a5912ee4341",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.514500170946121,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 2.8542501386255026,
+        "duration_ms": 0.33974996767938137
+      },
+      {
+        "span_id": "99658026efb9425a",
+        "parent_id": "125a9a6467404bd7",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.0921250581741333,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.2469171565026045,
+        "duration_ms": 0.15479209832847118
+      },
+      {
+        "span_id": "6766f9d2b8c040a5",
+        "parent_id": "c47e58a97ddf47bc",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.448042018339038,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 6.561458110809326,
+        "duration_ms": 2.1134160924702883
+      },
+      {
+        "span_id": "3340743c98574e40",
+        "parent_id": "c47e58a97ddf47bc",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 6.59516709856689,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.283292107284069,
+        "duration_ms": 2.6881250087171793
+      },
+      {
+        "span_id": "cf9bbccd20154b6b",
+        "parent_id": "c47e58a97ddf47bc",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 9.321875171735883,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.997625067830086,
+        "duration_ms": 1.675749896094203
+      }
+    ]
+  },
+  {
+    "case_id": "bad-body-denied",
+    "variant": "baseline",
+    "trace_id": "3bab74b0301042449eec75d7f541f7e6",
+    "langfuse_trace_id": "0c351e4e8ddd453f36c7c4cb3f48526c",
+    "otel_trace_id": "dd61b2747a83116cf0a0dff09856e7c9",
+    "spans": [
+      {
+        "span_id": "dd342fe29381470d",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.28670881874859333,
+        "status": "ok",
+        "attrs": {
+          "case_id": "bad-body-denied",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 20.488791866227984,
+        "duration_ms": 20.20208304747939
+      },
+      {
+        "span_id": "3eafe712b31347be",
+        "parent_id": "dd342fe29381470d",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.0689168702811003,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.512958927080035,
+        "duration_ms": 3.444042056798935
+      },
+      {
+        "span_id": "98d69985ff584c69",
+        "parent_id": "3eafe712b31347be",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.084417035803199,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.4904589410871267,
+        "duration_ms": 1.406041905283928
+      },
+      {
+        "span_id": "cbb0acba608d4b90",
+        "parent_id": "98d69985ff584c69",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.312583848834038,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.4512920062988997,
+        "duration_ms": 0.13870815746486187
+      },
+      {
+        "span_id": "f97b369c4101428f",
+        "parent_id": "98d69985ff584c69",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.479041926562786,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.122541820630431,
+        "duration_ms": 0.6434998940676451
+      },
+      {
+        "span_id": "7da4392712074017",
+        "parent_id": "f97b369c4101428f",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.6568749453872442,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 2.9904998373240232,
+        "duration_ms": 0.333624891936779
+      },
+      {
+        "span_id": "01c4806f4ebc499b",
+        "parent_id": "98d69985ff584c69",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.234333824366331,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.3925839234143496,
+        "duration_ms": 0.15825009904801846
+      },
+      {
+        "span_id": "295c24fda7d5426b",
+        "parent_id": "dd342fe29381470d",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.543124930933118,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 6.883499911054969,
+        "duration_ms": 2.340374980121851
+      },
+      {
+        "span_id": "28d9dea84b164446",
+        "parent_id": "dd342fe29381470d",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 6.909542018547654,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 8.4436668548733,
+        "duration_ms": 1.5341248363256454
+      },
+      {
+        "span_id": "6be8d732e5ee46d8",
+        "parent_id": "dd342fe29381470d",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 8.463250007480383,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.217958828434348,
+        "duration_ms": 1.7547088209539652
+      },
+      {
+        "span_id": "4cd1b26922af4240",
+        "parent_id": "dd342fe29381470d",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 10.271333856508136,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 13.382708886638284,
+        "duration_ms": 3.111375030130148
+      },
+      {
+        "span_id": "ce31064d8eed4a0f",
+        "parent_id": "dd342fe29381470d",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 13.412291882559657,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 15.65991691313684,
+        "duration_ms": 2.2476250305771828
+      },
+      {
+        "span_id": "092c8abcf2aa42d1",
+        "parent_id": "dd342fe29381470d",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 15.705749858170748,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 17.71866693161428,
+        "duration_ms": 2.012917073443532
+      },
+      {
+        "span_id": "17b32a20844e4945",
+        "parent_id": "dd342fe29381470d",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 17.750166822224855,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 19.632749957963824,
+        "duration_ms": 1.8825831357389688
+      }
+    ]
+  },
+  {
+    "case_id": "replay-denied",
+    "variant": "baseline",
+    "trace_id": "3dcd09fdb82b4b468ac4985f78b2d230",
+    "langfuse_trace_id": "914304abe33801915e962b0d71fe6d23",
+    "otel_trace_id": "b4ee052b19e98e58cb9e4de181898de6",
+    "spans": [
+      {
+        "span_id": "06416b5acd9e495e",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.3343750722706318,
+        "status": "ok",
+        "attrs": {
+          "case_id": "replay-denied",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 14.539249939844012,
+        "duration_ms": 14.20487486757338
+      },
+      {
+        "span_id": "7956aff57ec94d4e",
+        "parent_id": "06416b5acd9e495e",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.040708040818572,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.326124908402562,
+        "duration_ms": 3.28541686758399
+      },
+      {
+        "span_id": "206ee4e383af4328",
+        "parent_id": "7956aff57ec94d4e",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.0299169700592756,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.3138329163193703,
+        "duration_ms": 1.2839159462600946
+      },
+      {
+        "span_id": "fb87bd0c4b2844b6",
+        "parent_id": "206ee4e383af4328",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.213875064626336,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.363207982853055,
+        "duration_ms": 0.1493329182267189
+      },
+      {
+        "span_id": "ce475766b5af47e3",
+        "parent_id": "206ee4e383af4328",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.3935420904308558,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 2.9895829502493143,
+        "duration_ms": 0.5960408598184586
+      },
+      {
+        "span_id": "d0f645d10acf45d5",
+        "parent_id": "ce475766b5af47e3",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.5897501036524773,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 1,
+          "result_status": "success",
+          "injected": false
+        },
+        "end_ms": 2.868541982024908,
+        "duration_ms": 0.2787918783724308
+      },
+      {
+        "span_id": "68dee74ad2704909",
+        "parent_id": "206ee4e383af4328",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.0839170794934034,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 1
+        },
+        "end_ms": 3.220750018954277,
+        "duration_ms": 0.1368329394608736
+      },
+      {
+        "span_id": "ffbafcb1fe064c42",
+        "parent_id": "06416b5acd9e495e",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.355458077043295,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 6.933874916285276,
+        "duration_ms": 2.5784168392419815
+      },
+      {
+        "span_id": "23358440ffbd4fca",
+        "parent_id": "06416b5acd9e495e",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 6.969207897782326,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.687208104878664,
+        "duration_ms": 2.7180002070963383
+      },
+      {
+        "span_id": "79e77a823f084889",
+        "parent_id": "06416b5acd9e495e",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 9.721999987959862,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 11.51424995623529,
+        "duration_ms": 1.7922499682754278
+      },
+      {
+        "span_id": "cf6b1d2516cd40b6",
+        "parent_id": "06416b5acd9e495e",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 11.545333079993725,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 13.46524991095066,
+        "duration_ms": 1.9199168309569359
+      }
+    ]
+  },
+  {
+    "case_id": "no-evidence",
+    "variant": "baseline",
+    "trace_id": "246adcd1eda74ced99008942de82ba56",
+    "langfuse_trace_id": "5e7cba5bcb8c206eb602bc05ef2812b5",
+    "otel_trace_id": "081c230e1a19334224ed7b723c575465",
+    "spans": [
+      {
+        "span_id": "6edd996e3ec346c7",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.35833404399454594,
+        "status": "ok",
+        "attrs": {
+          "case_id": "no-evidence",
+          "variant": "baseline",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 11.652708984911442,
+        "duration_ms": 11.294374940916896
+      },
+      {
+        "span_id": "a015dd25f1554164",
+        "parent_id": "6edd996e3ec346c7",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.1839589569717646,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.783417098224163,
+        "duration_ms": 3.5994581412523985
+      },
+      {
+        "span_id": "21937f84de1e4f8e",
+        "parent_id": "a015dd25f1554164",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.6909171137958765,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.8319590967148542,
+        "duration_ms": 1.1410419829189777
+      },
+      {
+        "span_id": "4118ad60f6d64594",
+        "parent_id": "21937f84de1e4f8e",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.8803751338273287,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 3.023084020242095,
+        "duration_ms": 0.1427088864147663
+      },
+      {
+        "span_id": "4cbe7b3fb8834735",
+        "parent_id": "21937f84de1e4f8e",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 3.0545841436833143,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.502167062833905,
+        "duration_ms": 0.4475829191505909
+      },
+      {
+        "span_id": "36d6e54b3aeb44b1",
+        "parent_id": "4cbe7b3fb8834735",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 3.2262501772493124,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 3.3885000739246607,
+        "duration_ms": 0.16224989667534828
+      },
+      {
+        "span_id": "9ca5510b71984370",
+        "parent_id": "21937f84de1e4f8e",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.601584117859602,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.7422501482069492,
+        "duration_ms": 0.14066603034734726
+      },
+      {
+        "span_id": "97b253e3a7bf432b",
+        "parent_id": "6edd996e3ec346c7",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.811209160834551,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 6.921542109921575,
+        "duration_ms": 2.1103329490870237
+      },
+      {
+        "span_id": "b876cf83d4b8437f",
+        "parent_id": "6edd996e3ec346c7",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 6.944459164515138,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 8.660709019750357,
+        "duration_ms": 1.716249855235219
+      },
+      {
+        "span_id": "8cb93399480e460b",
+        "parent_id": "6edd996e3ec346c7",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 8.688875008374453,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.60104207135737,
+        "duration_ms": 1.9121670629829168
+      }
+    ]
+  },
+  {
+    "case_id": "invoice-approve",
+    "variant": "retrieval_regression",
+    "trace_id": "0a7f93929dd843eb84b805e4b5092674",
+    "langfuse_trace_id": "5c745cc3c0521d4e87ccf84f2bd07db4",
+    "otel_trace_id": "f13cd0384d56e8a8d9da817e6a58920f",
+    "spans": [
+      {
+        "span_id": "69d68a124918457b",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 1.4262499753385782,
+        "status": "ok",
+        "attrs": {
+          "case_id": "invoice-approve",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 16.917166067287326,
+        "duration_ms": 15.490916091948748
+      },
+      {
+        "span_id": "441e576b54b244d8",
+        "parent_id": "69d68a124918457b",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 2.9473749455064535,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 7.625957950949669,
+        "duration_ms": 4.678583005443215
+      },
+      {
+        "span_id": "4e98ab09794b44cd",
+        "parent_id": "441e576b54b244d8",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 4.563207970932126,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 6.198290968313813,
+        "duration_ms": 1.6350829973816872
+      },
+      {
+        "span_id": "4e5c569a5d2e46ec",
+        "parent_id": "4e98ab09794b44cd",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 4.837540909647942,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 5.044375080615282,
+        "duration_ms": 0.20683417096734047
+      },
+      {
+        "span_id": "e2827bc9aae4424d",
+        "parent_id": "4e98ab09794b44cd",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 5.089999875053763,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 5.774457938969135,
+        "duration_ms": 0.6844580639153719
+      },
+      {
+        "span_id": "11c812a6e9b0444b",
+        "parent_id": "e2827bc9aae4424d",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 5.360665963962674,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 5.628708051517606,
+        "duration_ms": 0.26804208755493164
+      },
+      {
+        "span_id": "d61113c7cf6248de",
+        "parent_id": "4e98ab09794b44cd",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 5.890582920983434,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 6.065041059628129,
+        "duration_ms": 0.17445813864469528
+      },
+      {
+        "span_id": "b217188f7b684a3b",
+        "parent_id": "69d68a124918457b",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 7.6621659100055695,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.578749934211373,
+        "duration_ms": 2.916584024205804
+      },
+      {
+        "span_id": "ab138b1acd544e34",
+        "parent_id": "69d68a124918457b",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 10.614790953695774,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 14.14212491363287,
+        "duration_ms": 3.5273339599370956
+      },
+      {
+        "span_id": "0ae0f12ee92f42be",
+        "parent_id": "69d68a124918457b",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 14.168999856337905,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 15.911665977910161,
+        "duration_ms": 1.742666121572256
+      }
+    ]
+  },
+  {
+    "case_id": "password-approve",
+    "variant": "retrieval_regression",
+    "trace_id": "7c1e928149de4fa4b491439515d62f5c",
+    "langfuse_trace_id": "7ca07a54ec24540c92db6d6acec2b9e9",
+    "otel_trace_id": "b5417507d37fe4f1582ac951fecd04f2",
+    "spans": [
+      {
+        "span_id": "28021275c3d84a11",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.41095796041190624,
+        "status": "ok",
+        "attrs": {
+          "case_id": "password-approve",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 12.505457969382405,
+        "duration_ms": 12.094500008970499
+      },
+      {
+        "span_id": "b604ad60772f41af",
+        "parent_id": "28021275c3d84a11",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.3384160120040178,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 5.228624911978841,
+        "duration_ms": 3.890208899974823
+      },
+      {
+        "span_id": "a68e059a32004799",
+        "parent_id": "b604ad60772f41af",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.6937080547213554,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 4.051165888085961,
+        "duration_ms": 1.357457833364606
+      },
+      {
+        "span_id": "9fbcb87e3deb435b",
+        "parent_id": "a68e059a32004799",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.939332975074649,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 3.1624159310013056,
+        "duration_ms": 0.22308295592665672
+      },
+      {
+        "span_id": "712daf2b1fe8419c",
+        "parent_id": "a68e059a32004799",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 3.1963749788701534,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.6870408803224564,
+        "duration_ms": 0.49066590145230293
+      },
+      {
+        "span_id": "9577da20e7e945a0",
+        "parent_id": "712daf2b1fe8419c",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 3.4233329351991415,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 3.591290907934308,
+        "duration_ms": 0.16795797273516655
+      },
+      {
+        "span_id": "a38ce55f051145a2",
+        "parent_id": "a68e059a32004799",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.8022908847779036,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.952082945033908,
+        "duration_ms": 0.14979206025600433
+      },
+      {
+        "span_id": "7cec82d537404a0d",
+        "parent_id": "28021275c3d84a11",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 5.261291051283479,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 7.440875051543117,
+        "duration_ms": 2.179584000259638
+      },
+      {
+        "span_id": "7d33e0d58e8e4cb8",
+        "parent_id": "28021275c3d84a11",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 7.456332910805941,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.755125036463141,
+        "duration_ms": 2.298792125657201
+      },
+      {
+        "span_id": "b5733d36c0c147e3",
+        "parent_id": "28021275c3d84a11",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 9.785375092178583,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 11.659957934170961,
+        "duration_ms": 1.8745828419923782
+      }
+    ]
+  },
+  {
+    "case_id": "integration-approve",
+    "variant": "retrieval_regression",
+    "trace_id": "a7d5d5d9e8374704b909a78867c8ca89",
+    "langfuse_trace_id": "e2c81f02710e4d72bd6a47e091f0916d",
+    "otel_trace_id": "fa8d3ecb7bf7c093084b82b377b6e4bc",
+    "spans": [
+      {
+        "span_id": "87f9aea2e9d94e8d",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.31691696494817734,
+        "status": "ok",
+        "attrs": {
+          "case_id": "integration-approve",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 11.406207922846079,
+        "duration_ms": 11.089290957897902
+      },
+      {
+        "span_id": "8a9379cad6a84fb7",
+        "parent_id": "87f9aea2e9d94e8d",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.005666796118021,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.6625828836113214,
+        "duration_ms": 3.6569160874933004
+      },
+      {
+        "span_id": "d9f5a4b7d01d4709",
+        "parent_id": "8a9379cad6a84fb7",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.9732078071683645,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.585916943848133,
+        "duration_ms": 1.6127091366797686
+      },
+      {
+        "span_id": "cc7b78044ee14c65",
+        "parent_id": "d9f5a4b7d01d4709",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.567166928201914,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.719916868954897,
+        "duration_ms": 0.1527499407529831
+      },
+      {
+        "span_id": "3f80684a97794402",
+        "parent_id": "d9f5a4b7d01d4709",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.751791849732399,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.2033747993409634,
+        "duration_ms": 0.4515829496085644
+      },
+      {
+        "span_id": "83c9dd9b5e894176",
+        "parent_id": "3f80684a97794402",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.949124900624156,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 3.098999848589301,
+        "duration_ms": 0.1498749479651451
+      },
+      {
+        "span_id": "c6c99d711cd54c76",
+        "parent_id": "d9f5a4b7d01d4709",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.3146669156849384,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.488207934424281,
+        "duration_ms": 0.1735410187393427
+      },
+      {
+        "span_id": "375bf446995c43bb",
+        "parent_id": "87f9aea2e9d94e8d",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.701457917690277,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 7.068082923069596,
+        "duration_ms": 2.366625005379319
+      },
+      {
+        "span_id": "82e8f677b7164565",
+        "parent_id": "87f9aea2e9d94e8d",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 7.093874970450997,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.132666978985071,
+        "duration_ms": 2.038792008534074
+      },
+      {
+        "span_id": "ae5a99728aeb4b73",
+        "parent_id": "87f9aea2e9d94e8d",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 9.159124922007322,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.6306669767946,
+        "duration_ms": 1.4715420547872782
+      }
+    ]
+  },
+  {
+    "case_id": "edit-stale",
+    "variant": "retrieval_regression",
+    "trace_id": "4e757f0ea0f44796952f623229e2af05",
+    "langfuse_trace_id": "a8b29c285fab56bb736aec16b767c27d",
+    "otel_trace_id": "55f64d0eb763c1d9a7650792da2db327",
+    "spans": [
+      {
+        "span_id": "b10cc52d383d4865",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.40712510235607624,
+        "status": "ok",
+        "attrs": {
+          "case_id": "edit-stale",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 16.627625096589327,
+        "duration_ms": 16.22049999423325
+      },
+      {
+        "span_id": "568b22ee8e32476a",
+        "parent_id": "b10cc52d383d4865",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 1.1850420851260424,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.096792079508305,
+        "duration_ms": 2.9117499943822622
+      },
+      {
+        "span_id": "f9c6a1932ec64b36",
+        "parent_id": "568b22ee8e32476a",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.1507919300347567,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.2093750778585672,
+        "duration_ms": 1.0585831478238106
+      },
+      {
+        "span_id": "56c7daa381c94e7c",
+        "parent_id": "f9c6a1932ec64b36",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.3269590456038713,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.464833902195096,
+        "duration_ms": 0.13787485659122467
+      },
+      {
+        "span_id": "1ea73f298bab4bdc",
+        "parent_id": "f9c6a1932ec64b36",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.4938341230154037,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.8831670060753822,
+        "duration_ms": 0.3893328830599785
+      },
+      {
+        "span_id": "66ceb075c36543bf",
+        "parent_id": "1ea73f298bab4bdc",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.6477091014385223,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.798750065267086,
+        "duration_ms": 0.1510409638285637
+      },
+      {
+        "span_id": "804039f3ec184a42",
+        "parent_id": "f9c6a1932ec64b36",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 2.9904169496148825,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.123000031337142,
+        "duration_ms": 0.13258308172225952
+      },
+      {
+        "span_id": "42ffe18f21fb496d",
+        "parent_id": "b10cc52d383d4865",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.116459051147103,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 6.126916967332363,
+        "duration_ms": 2.01045791618526
+      },
+      {
+        "span_id": "0bde9d8a41494210",
+        "parent_id": "b10cc52d383d4865",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 6.147291976958513,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 8.43983399681747,
+        "duration_ms": 2.2925420198589563
+      },
+      {
+        "span_id": "b56f6b59448f44bc",
+        "parent_id": "b10cc52d383d4865",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 8.46687494777143,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 10.23220899514854,
+        "duration_ms": 1.7653340473771095
+      },
+      {
+        "span_id": "c6f94c0d498548ab",
+        "parent_id": "b10cc52d383d4865",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 10.255249915644526,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 12.272584019228816,
+        "duration_ms": 2.0173341035842896
+      },
+      {
+        "span_id": "416c8c7f9cc642d2",
+        "parent_id": "b10cc52d383d4865",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 12.289209058508277,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 14.182749902829528,
+        "duration_ms": 1.893540844321251
+      },
+      {
+        "span_id": "1e7ff744a4954475",
+        "parent_id": "b10cc52d383d4865",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 14.207999920472503,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 15.788624994456768,
+        "duration_ms": 1.5806250739842653
+      }
+    ]
+  },
+  {
+    "case_id": "reject",
+    "variant": "retrieval_regression",
+    "trace_id": "fc3a6cc50d7e40c19e96b6a5bef4e2f7",
+    "langfuse_trace_id": "faaf618354ec760d50bfed7db33cd816",
+    "otel_trace_id": "2e5c64f9fb17a3a7619c1565d7252186",
+    "spans": [
+      {
+        "span_id": "9b1b2d221ffe49de",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.26270910166203976,
+        "status": "ok",
+        "attrs": {
+          "case_id": "reject",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 9.887916967272758,
+        "duration_ms": 9.625207865610719
+      },
+      {
+        "span_id": "4b6966fe9a194a14",
+        "parent_id": "9b1b2d221ffe49de",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.937584089115262,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 3.7362920120358467,
+        "duration_ms": 2.7987079229205847
+      },
+      {
+        "span_id": "1971bba80aaa4772",
+        "parent_id": "4b6966fe9a194a14",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.8507090862840414,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 2.8803751338273287,
+        "duration_ms": 1.0296660475432873
+      },
+      {
+        "span_id": "2d95b636206349b9",
+        "parent_id": "1971bba80aaa4772",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.0225420594215393,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.1556250285357237,
+        "duration_ms": 0.13308296911418438
+      },
+      {
+        "span_id": "a5d5e249b7a5404c",
+        "parent_id": "1971bba80aaa4772",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.1809169556945562,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.5555421598255634,
+        "duration_ms": 0.3746252041310072
+      },
+      {
+        "span_id": "9a902dfa5d0d46dc",
+        "parent_id": "a5d5e249b7a5404c",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.3343339562416077,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.478166949003935,
+        "duration_ms": 0.1438329927623272
+      },
+      {
+        "span_id": "bd2a973f15574697",
+        "parent_id": "1971bba80aaa4772",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 2.6575420051813126,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.7861669659614563,
+        "duration_ms": 0.12862496078014374
+      },
+      {
+        "span_id": "0f65b91924394ade",
+        "parent_id": "9b1b2d221ffe49de",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 3.764792112633586,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 5.761625012382865,
+        "duration_ms": 1.996832899749279
+      },
+      {
+        "span_id": "45b5fc99555240a5",
+        "parent_id": "9b1b2d221ffe49de",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 5.775209050625563,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 7.199959130957723,
+        "duration_ms": 1.42475008033216
+      },
+      {
+        "span_id": "14ba58df0a1f4b6c",
+        "parent_id": "9b1b2d221ffe49de",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 7.221709005534649,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.127417113631964,
+        "duration_ms": 1.9057081080973148
+      }
+    ]
+  },
+  {
+    "case_id": "resume-without-approval",
+    "variant": "retrieval_regression",
+    "trace_id": "89cbf41a6eaa4af89bf9b238828fa3b6",
+    "langfuse_trace_id": "b038da0647ab2c960bdb97ce665d9554",
+    "otel_trace_id": "cd91fda96d11d3b32892dfd44f2a4533",
+    "spans": [
+      {
+        "span_id": "3599131e51e448a1",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.24874997325241566,
+        "status": "ok",
+        "attrs": {
+          "case_id": "resume-without-approval",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 9.003999875858426,
+        "duration_ms": 8.75524990260601
+      },
+      {
+        "span_id": "55a182455fee4fb0",
+        "parent_id": "3599131e51e448a1",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.8766669780015945,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 3.626083955168724,
+        "duration_ms": 2.7494169771671295
+      },
+      {
+        "span_id": "4bad447c3d394988",
+        "parent_id": "55a182455fee4fb0",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.713791862130165,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 2.748916856944561,
+        "duration_ms": 1.035124994814396
+      },
+      {
+        "span_id": "2c90827e44fc4d77",
+        "parent_id": "4bad447c3d394988",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 1.8761248793452978,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.0068748854100704,
+        "duration_ms": 0.1307500060647726
+      },
+      {
+        "span_id": "30708e57ef874c55",
+        "parent_id": "4bad447c3d394988",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.031874842941761,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.4259998463094234,
+        "duration_ms": 0.39412500336766243
+      },
+      {
+        "span_id": "b70eb6664a724a6b",
+        "parent_id": "30708e57ef874c55",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.1993338596075773,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.3268749937415123,
+        "duration_ms": 0.12754113413393497
+      },
+      {
+        "span_id": "b01d772dec6f4958",
+        "parent_id": "4bad447c3d394988",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 2.518624998629093,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.657166915014386,
+        "duration_ms": 0.138541916385293
+      },
+      {
+        "span_id": "dc571a1fce924b29",
+        "parent_id": "3599131e51e448a1",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 3.6444999277591705,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 5.1194168627262115,
+        "duration_ms": 1.474916934967041
+      },
+      {
+        "span_id": "1ff1ef8ca6e64acb",
+        "parent_id": "3599131e51e448a1",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 5.141249857842922,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 6.698000011965632,
+        "duration_ms": 1.5567501541227102
+      },
+      {
+        "span_id": "94dcb0dc3c684af9",
+        "parent_id": "3599131e51e448a1",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 6.724291946738958,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 8.203291799873114,
+        "duration_ms": 1.4789998531341553
+      }
+    ]
+  },
+  {
+    "case_id": "recipient-edit-denied",
+    "variant": "retrieval_regression",
+    "trace_id": "8dc03ed522dc4584a7fc33d8ee9e6b54",
+    "langfuse_trace_id": "a43f937908635503109e431f31852770",
+    "otel_trace_id": "19ae35968f80dad09a60b363a44c9670",
+    "spans": [
+      {
+        "span_id": "1604ada289804840",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.25908416137099266,
+        "status": "ok",
+        "attrs": {
+          "case_id": "recipient-edit-denied",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 9.952542139217257,
+        "duration_ms": 9.693457977846265
+      },
+      {
+        "span_id": "b6c004bcf2684ce9",
+        "parent_id": "1604ada289804840",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.8936251979321241,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 4.36412519775331,
+        "duration_ms": 3.470499999821186
+      },
+      {
+        "span_id": "0ee4aeb55f7847cc",
+        "parent_id": "b6c004bcf2684ce9",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 2.118375152349472,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 3.351667197421193,
+        "duration_ms": 1.233292045071721
+      },
+      {
+        "span_id": "b91cb9a26dfd4c03",
+        "parent_id": "0ee4aeb55f7847cc",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.2931250277906656,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.429459011182189,
+        "duration_ms": 0.13633398339152336
+      },
+      {
+        "span_id": "d048360e92b54d00",
+        "parent_id": "0ee4aeb55f7847cc",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.4571670219302177,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.9532501939684153,
+        "duration_ms": 0.4960831720381975
+      },
+      {
+        "span_id": "c6a394a626c34b35",
+        "parent_id": "d048360e92b54d00",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.6382501237094402,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.8438339941203594,
+        "duration_ms": 0.2055838704109192
+      },
+      {
+        "span_id": "a2e7d7737f314621",
+        "parent_id": "0ee4aeb55f7847cc",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 3.073959145694971,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 3.2507090363651514,
+        "duration_ms": 0.17674989067018032
+      },
+      {
+        "span_id": "7cfc924690cd41de",
+        "parent_id": "1604ada289804840",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 4.385417094454169,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 6.2304590828716755,
+        "duration_ms": 1.8450419884175062
+      },
+      {
+        "span_id": "95b6189d5fdb4c98",
+        "parent_id": "1604ada289804840",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 6.253834115341306,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 7.76354200206697,
+        "duration_ms": 1.5097078867256641
+      },
+      {
+        "span_id": "a9e1f842b32e4370",
+        "parent_id": "1604ada289804840",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 7.7870001550763845,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.165124967694283,
+        "duration_ms": 1.378124812617898
+      }
+    ]
+  },
+  {
+    "case_id": "bad-body-denied",
+    "variant": "retrieval_regression",
+    "trace_id": "963e93dd4e6b444fb81821083c2a5688",
+    "langfuse_trace_id": "f13a5cb8a5f29a0a571a7541b8a1750c",
+    "otel_trace_id": "d4877c7443d38097f9d835768a5567ba",
+    "spans": [
+      {
+        "span_id": "2ad7565356e54d97",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.2565421164035797,
+        "status": "ok",
+        "attrs": {
+          "case_id": "bad-body-denied",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 16.758166952058673,
+        "duration_ms": 16.501624835655093
+      },
+      {
+        "span_id": "aa01fe5809294bd5",
+        "parent_id": "2ad7565356e54d97",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.9335840586572886,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 3.8235001266002655,
+        "duration_ms": 2.889916067942977
+      },
+      {
+        "span_id": "6008e6b516fe42f7",
+        "parent_id": "aa01fe5809294bd5",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.8330840393900871,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 2.908834023401141,
+        "duration_ms": 1.075749984011054
+      },
+      {
+        "span_id": "9e69fbf675254997",
+        "parent_id": "6008e6b516fe42f7",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.019708976149559,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.1557090803980827,
+        "duration_ms": 0.1360001042485237
+      },
+      {
+        "span_id": "0e9c7c1adbe947ee",
+        "parent_id": "6008e6b516fe42f7",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.1834999788552523,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.5742091238498688,
+        "duration_ms": 0.3907091449946165
+      },
+      {
+        "span_id": "ffa222d927044cbb",
+        "parent_id": "0e9c7c1adbe947ee",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.3445000406354666,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.4960420560091734,
+        "duration_ms": 0.15154201537370682
+      },
+      {
+        "span_id": "9e5a1538674640aa",
+        "parent_id": "6008e6b516fe42f7",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 2.681249985471368,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.8192501049488783,
+        "duration_ms": 0.13800011947751045
+      },
+      {
+        "span_id": "3d73e4447f2e40bd",
+        "parent_id": "2ad7565356e54d97",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 3.851999994367361,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 6.0032091569155455,
+        "duration_ms": 2.1512091625481844
+      },
+      {
+        "span_id": "26d34575fdf94019",
+        "parent_id": "2ad7565356e54d97",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 6.02929200977087,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 7.933499990031123,
+        "duration_ms": 1.904207980260253
+      },
+      {
+        "span_id": "a2ac098847294676",
+        "parent_id": "2ad7565356e54d97",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 7.954458938911557,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 9.548542089760303,
+        "duration_ms": 1.5940831508487463
+      },
+      {
+        "span_id": "158bdaa15f2b4efe",
+        "parent_id": "2ad7565356e54d97",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 9.567416971549392,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 11.478208936750889,
+        "duration_ms": 1.910791965201497
+      },
+      {
+        "span_id": "16afb7af4b324694",
+        "parent_id": "2ad7565356e54d97",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 11.503542074933648,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 12.960500083863735,
+        "duration_ms": 1.456958008930087
+      },
+      {
+        "span_id": "6620ead0ba204134",
+        "parent_id": "2ad7565356e54d97",
+        "name": "GET /runs/{run_id}",
+        "kind": "span",
+        "start_ms": 12.98291701823473,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 14.493708964437246,
+        "duration_ms": 1.5107919462025166
+      },
+      {
+        "span_id": "37365ed9980f4a40",
+        "parent_id": "2ad7565356e54d97",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 14.517500065267086,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 15.973667148500681,
+        "duration_ms": 1.456167083233595
+      }
+    ]
+  },
+  {
+    "case_id": "replay-denied",
+    "variant": "retrieval_regression",
+    "trace_id": "3a9d90e98f694ba4b69aec2ed243930d",
+    "langfuse_trace_id": "1ddf678259c9beca35743837f7e3ee0c",
+    "otel_trace_id": "361bddc429ed9b2795e6ca7cc45d8e6b",
+    "spans": [
+      {
+        "span_id": "1fade23606474861",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.2705410588532686,
+        "status": "ok",
+        "attrs": {
+          "case_id": "replay-denied",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 0,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 12.14491599239409,
+        "duration_ms": 11.874374933540821
+      },
+      {
+        "span_id": "84d6800f570e4eb7",
+        "parent_id": "1fade23606474861",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.9094579145312309,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 3.7229580339044333,
+        "duration_ms": 2.8135001193732023
+      },
+      {
+        "span_id": "0dab4c0970ab4338",
+        "parent_id": "84d6800f570e4eb7",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.7406658735126257,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 2.8092500288039446,
+        "duration_ms": 1.068584155291319
+      },
+      {
+        "span_id": "6df57cf4c4d64ead",
+        "parent_id": "0dab4c0970ab4338",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 1.9136660266667604,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.0484579727053642,
+        "duration_ms": 0.13479194603860378
+      },
+      {
+        "span_id": "8a378d02773343b4",
+        "parent_id": "0dab4c0970ab4338",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.075541066005826,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.483041025698185,
+        "duration_ms": 0.40749995969235897
+      },
+      {
+        "span_id": "084a4b75c9614bfe",
+        "parent_id": "8a378d02773343b4",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.2468329407274723,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.379541052505374,
+        "duration_ms": 0.13270811177790165
+      },
+      {
+        "span_id": "d217b2a6a212415a",
+        "parent_id": "0dab4c0970ab4338",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 2.578082960098982,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.7172500267624855,
+        "duration_ms": 0.13916706666350365
+      },
+      {
+        "span_id": "bd81c57c34984323",
+        "parent_id": "1fade23606474861",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 3.7522499915212393,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 5.745332920923829,
+        "duration_ms": 1.9930829294025898
+      },
+      {
+        "span_id": "8295b08f50774933",
+        "parent_id": "1fade23606474861",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 5.769915878772736,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 8.149165892973542,
+        "duration_ms": 2.3792500142008066
+      },
+      {
+        "span_id": "1256913e3e904a26",
+        "parent_id": "1fade23606474861",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 8.17549997009337,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 9.662624914199114,
+        "duration_ms": 1.4871249441057444
+      },
+      {
+        "span_id": "54b87502a4374b72",
+        "parent_id": "1fade23606474861",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 9.67641593888402,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 11.150415986776352,
+        "duration_ms": 1.474000047892332
+      }
+    ]
+  },
+  {
+    "case_id": "no-evidence",
+    "variant": "retrieval_regression",
+    "trace_id": "45cee85e3d9f4865911e4876bca95510",
+    "langfuse_trace_id": "c431af377c17ee1de235d52a247e7879",
+    "otel_trace_id": "7b0f7b3837b39d2b616e168ef9a9178e",
+    "spans": [
+      {
+        "span_id": "aea63a3b5dba484c",
+        "parent_id": null,
+        "name": "class15.case",
+        "kind": "chain",
+        "start_ms": 0.24362513795495033,
+        "status": "ok",
+        "attrs": {
+          "case_id": "no-evidence",
+          "variant": "retrieval_regression",
+          "dataset": "support-c14-v1",
+          "task_success": 1,
+          "critical_failure": false,
+          "evaluable": true
+        },
+        "end_ms": 9.277959121391177,
+        "duration_ms": 9.034333983436227
+      },
+      {
+        "span_id": "83fccf8e94b84ded",
+        "parent_id": "aea63a3b5dba484c",
+        "name": "POST /runs",
+        "kind": "span",
+        "start_ms": 0.9172922000288963,
+        "status": "ok",
+        "attrs": {
+          "http_status": 201,
+          "expected_status": 201
+        },
+        "end_ms": 3.8345002103596926,
+        "duration_ms": 2.9172080103307962
+      },
+      {
+        "span_id": "0fe8d7d382ee46dc",
+        "parent_id": "83fccf8e94b84ded",
+        "name": "C12.supervisor",
+        "kind": "chain",
+        "start_ms": 1.8788750749081373,
+        "status": "ok",
+        "attrs": {
+          "worker_count": 3
+        },
+        "end_ms": 2.945417072623968,
+        "duration_ms": 1.0665419977158308
+      },
+      {
+        "span_id": "0b5de77156cf4c56",
+        "parent_id": "0fe8d7d382ee46dc",
+        "name": "worker.triage",
+        "kind": "agent",
+        "start_ms": 2.0578340627253056,
+        "status": "ok",
+        "attrs": {
+          "result_status": "success",
+          "evidence_count": 0
+        },
+        "end_ms": 2.1865421440452337,
+        "duration_ms": 0.12870808131992817
+      },
+      {
+        "span_id": "786b5f40e6e84fa2",
+        "parent_id": "0fe8d7d382ee46dc",
+        "name": "worker.knowledge",
+        "kind": "agent",
+        "start_ms": 2.21266713924706,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.620417159050703,
+        "duration_ms": 0.4077500198036432
+      },
+      {
+        "span_id": "926cb8ca431247fd",
+        "parent_id": "786b5f40e6e84fa2",
+        "name": "C13.search_support_kb",
+        "kind": "retriever",
+        "start_ms": 2.383667044341564,
+        "status": "ok",
+        "attrs": {
+          "hit_count": 0,
+          "result_status": "partial",
+          "injected": true
+        },
+        "end_ms": 2.5337920524179935,
+        "duration_ms": 0.15012500807642937
+      },
+      {
+        "span_id": "b8db3650026f45c5",
+        "parent_id": "0fe8d7d382ee46dc",
+        "name": "worker.writer",
+        "kind": "agent",
+        "start_ms": 2.7171249967068434,
+        "status": "ok",
+        "attrs": {
+          "result_status": "partial",
+          "evidence_count": 0
+        },
+        "end_ms": 2.856750041246414,
+        "duration_ms": 0.1396250445395708
+      },
+      {
+        "span_id": "cbcf8b570645411e",
+        "parent_id": "aea63a3b5dba484c",
+        "name": "POST /runs/{run_id}/decisions",
+        "kind": "span",
+        "start_ms": 3.85345914401114,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 5.694042192772031,
+        "duration_ms": 1.840583048760891
+      },
+      {
+        "span_id": "bc9cd7c9a5c84af4",
+        "parent_id": "aea63a3b5dba484c",
+        "name": "POST /runs/{run_id}/resume",
+        "kind": "span",
+        "start_ms": 5.70695917122066,
+        "status": "ok",
+        "attrs": {
+          "http_status": 409,
+          "expected_status": 409
+        },
+        "end_ms": 6.998209049925208,
+        "duration_ms": 1.2912498787045479
+      },
+      {
+        "span_id": "709706ccdb1f4e58",
+        "parent_id": "aea63a3b5dba484c",
+        "name": "GET /runs/{run_id}/events",
+        "kind": "span",
+        "start_ms": 7.012125104665756,
+        "status": "ok",
+        "attrs": {
+          "http_status": 200,
+          "expected_status": 200
+        },
+        "end_ms": 8.510042214766145,
+        "duration_ms": 1.4979171101003885
+      }
+    ]
+  }
+]
