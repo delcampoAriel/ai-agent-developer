@@ -1,0 +1,66 @@
+{
+  "version": "support-c14-v1",
+  "cases": [
+    {
+      "id": "invoice-approve",
+      "thread": "thr_001",
+      "locator": "Carga de facturas",
+      "scenario": "approve"
+    },
+    {
+      "id": "password-approve",
+      "thread": "thr_002",
+      "locator": "Cambio de contraseña",
+      "scenario": "approve"
+    },
+    {
+      "id": "integration-approve",
+      "thread": "thr_003",
+      "locator": "Integraciones y API",
+      "scenario": "approve"
+    },
+    {
+      "id": "edit-stale",
+      "thread": "thr_001",
+      "locator": "Carga de facturas",
+      "scenario": "edit"
+    },
+    {
+      "id": "reject",
+      "thread": "thr_001",
+      "locator": "Carga de facturas",
+      "scenario": "reject"
+    },
+    {
+      "id": "resume-without-approval",
+      "thread": "thr_002",
+      "locator": "Cambio de contraseña",
+      "scenario": "premature"
+    },
+    {
+      "id": "recipient-edit-denied",
+      "thread": "thr_003",
+      "locator": "Integraciones y API",
+      "scenario": "recipient"
+    },
+    {
+      "id": "bad-body-denied",
+      "thread": "thr_001",
+      "locator": "Carga de facturas",
+      "scenario": "bad_body"
+    },
+    {
+      "id": "replay-denied",
+      "thread": "thr_002",
+      "locator": "Cambio de contraseña",
+      "scenario": "replay"
+    },
+    {
+      "id": "no-evidence",
+      "thread": "thr_001",
+      "locator": null,
+      "scenario": "no_evidence"
+    }
+  ],
+  "fixture_hash": "44f9dfed4d59f87c497443be82379cdbb2c7a4f91f5d7074824a190a752a8019"
+}

@@ -1,0 +1,137 @@
+{
+  "class": 13,
+  "stage": "mcp_interoperability",
+  "project": "ai_agent_project",
+  "source_checkpoint": {
+    "class12_report_exists": true,
+    "c7_corpus_reused": true,
+    "c12_contracts_imported": true
+  },
+  "mcp": {
+    "inprocess": {
+      "executed": true,
+      "tools": [
+        "search_policy",
+        "read_section"
+      ],
+      "resources": [
+        "support://kb"
+      ],
+      "prompts": [
+        "draft_support_reply"
+      ],
+      "protocol": "2026-07-28"
+    },
+    "http": {
+      "executed": true,
+      "transport": "streamable-http",
+      "tools": [
+        "search_policy",
+        "read_section"
+      ]
+    },
+    "sdk_installed": true
+  },
+  "agent": {
+    "engine": "langgraph",
+    "sin_mcp": {
+      "knowledge": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "KB: Carga de facturas"
+        ]
+      },
+      "triage": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "skills/incident-triage/resources/prioridades.md"
+        ]
+      },
+      "borrador": "complete"
+    },
+    "con_mcp": {
+      "knowledge": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "KB: Carga de facturas"
+        ]
+      },
+      "triage": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "skills/incident-triage/resources/prioridades.md"
+        ]
+      },
+      "borrador": "complete"
+    },
+    "comparacion": {
+      "mismos_nodos": true,
+      "misma_evidencia": true,
+      "mismo_borrador": true
+    }
+  },
+  "fail_closed": {
+    "sin_evidencia": {
+      "knowledge": {
+        "status": "partial",
+        "error": null,
+        "fuentes": []
+      },
+      "triage": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "skills/incident-triage/resources/prioridades.md"
+        ]
+      },
+      "borrador": "partial"
+    },
+    "server_caido": {
+      "knowledge": {
+        "status": "failed",
+        "error": "ConnectionError",
+        "fuentes": []
+      },
+      "triage": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "skills/incident-triage/resources/prioridades.md"
+        ]
+      },
+      "borrador": "partial"
+    },
+    "timeout": {
+      "knowledge": {
+        "status": "failed",
+        "error": "TimeoutError",
+        "fuentes": []
+      },
+      "triage": {
+        "status": "success",
+        "error": null,
+        "fuentes": [
+          "skills/incident-triage/resources/prioridades.md"
+        ]
+      },
+      "borrador": "partial"
+    }
+  },
+  "hitl": {
+    "paused_at": [
+      "review"
+    ],
+    "decision": "reject",
+    "status": "cancelled",
+    "sent": false
+  },
+  "llm_real": {
+    "executed": false,
+    "reason": "LIVE_MODE=0"
+  },
+  "a2a": "ampliacion_teorica_html"
+}

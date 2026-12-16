@@ -1,0 +1,4 @@
+[
+  {"input":"¿Cómo restablezco una cuenta?", "tool":"search_policy", "query":"acceso contraseña"},
+  {"input":"Error al cargar facturas", "tool":"search_policy", "query":"portal factura carga"}
+]

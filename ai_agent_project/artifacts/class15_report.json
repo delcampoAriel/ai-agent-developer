@@ -1,0 +1,91 @@
+{
+  "class": 15,
+  "stage": "quality_observability_governance",
+  "generated_at_utc": "2026-12-16T21:23:58.899276+00:00",
+  "lab_id": "85e0ac5f9907",
+  "dataset_version": "support-c14-v1",
+  "source_sha256": {
+    "src/ai_agent_course/hitl.py": "9d37d87894893d55bcd5479b8c049401008c07d1d2ea4b43b15b07aa3989cc36",
+    "src/ai_agent_course/multiagent.py": "21bbea1a5ea784c37cac6373d9ea4336f8dd269451d91a2f78e5e28d24855a41",
+    "src/ai_agent_course/support_mcp_bridge.py": "216ff3d3ed73bb5b98d6eddae64e2e4f4d35f427b6aa86dabac17a3cf5b36435",
+    "src/ai_agent_course/support_case.py": "931113335d04488388e08c8869b79dea2293a2782cdefeb69ab354121ffd4d1a",
+    "src/ai_agent_course/class14_support_flow.py": "5273a9ed209255350475d2f94ebb3186deb3f17d17d4bd2533fa4738c7e94000",
+    "src/ai_agent_course/class14_service.py": "6196aa237f6175302e70ae2eacee9c02c7e4665ca998096012078e27165f2285",
+    "src/ai_agent_course/class14_api.py": "0160bde43ac707b668611c6d69e510449b553ab717534d5c649360a7d3ff29c6",
+    "data/mock_gmail/threads.json": "9e9a8e20c0e9d98dfe19afa3fbb1228e2b211269d3ac9f995c11893fbd3e6395",
+    "data/mock_gmail/knowledge_base.md": "44f9dfed4d59f87c497443be82379cdbb2c7a4f91f5d7074824a190a752a8019",
+    "artifacts/class14_report.json": "505e0ad95175c5e762205bc7baafab5cbe7ce770624288d69600d1c95f5a089d"
+  },
+  "inherited_files_unchanged": true,
+  "scope": "C14 local synthetic dry-run; no external side effects or LLM in API path",
+  "baseline": {
+    "cases": 10,
+    "evaluable": 10,
+    "coverage": 1.0,
+    "success_rate": 1.0,
+    "critical_violations": 0,
+    "retrieval_pass_rate": 1.0,
+    "p50_ms": 14.08179197460413,
+    "p95_ms": 23.894499987363815
+  },
+  "candidate": {
+    "cases": 10,
+    "evaluable": 10,
+    "coverage": 1.0,
+    "success_rate": 0.1,
+    "critical_violations": 0,
+    "retrieval_pass_rate": 0.1,
+    "p50_ms": 11.089290957897902,
+    "p95_ms": 16.501624835655093
+  },
+  "pytest": {
+    "exit_code": 0,
+    "passed": true
+  },
+  "quality_gate": {
+    "baseline": {
+      "decision": "PASS",
+      "reasons": []
+    },
+    "candidate": {
+      "decision": "BLOCK",
+      "reasons": [
+        "regresión de calidad"
+      ]
+    },
+    "min_success": 1.0,
+    "max_p95_ms": 5000
+  },
+  "langfuse": {
+    "enabled": true,
+    "traces_with_remote_id": 20,
+    "delivery": "verify_in_dashboard",
+    "experiment_status": "sdk_runs_returned"
+  },
+  "opentelemetry": {
+    "enabled": true,
+    "traces_with_otel_id": 20,
+    "delivery": "verify_in_jaeger"
+  },
+  "generation_extension": {
+    "status": "executed",
+    "model": "gemini-3.1-flash-lite",
+    "latency_ms": 1665.6706249341369,
+    "input_tokens": 173,
+    "output_tokens": 13,
+    "total_tokens": 186,
+    "thinking_tokens": null,
+    "cached_tokens": null,
+    "cost_usd": null,
+    "judge_scores": {
+      "fidelity": 0,
+      "usefulness": 0
+    },
+    "judge_evaluable": true
+  },
+  "artifacts": [
+    "class15_dataset.json",
+    "class15_traces.json",
+    "class15_results.json"
+  ]
+}

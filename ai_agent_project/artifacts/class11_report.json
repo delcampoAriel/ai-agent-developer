@@ -1,0 +1,991 @@
+{
+  "class": 11,
+  "case_study": {
+    "name": "agente de gestión asistida de emails",
+    "stage": "state_checkpoint_hitl",
+    "summary": "Workflow durable con State explícito, checkpoint versionado, HITL, reautorización, idempotencia, recovery y LangGraph."
+  },
+  "handoff_from_class10": {
+    "class": 10,
+    "increment": "Skills + progressive disclosure + Context Builder + persistent Memory lifecycle",
+    "context_capsule": {
+      "selected_skill": {
+        "selected": "support-email-triage",
+        "reason": "selected",
+        "candidates": [
+          {
+            "name": "support-email-triage",
+            "version": "1.0.0",
+            "description": "Analiza emails y threads de soporte, identifica riesgo, busca evidencia interna y prepara una respuesta trazable. Usar para soporte, email, thread, incidentes técnicos, portal, facturas o contraseñas.",
+            "score": 4,
+            "matched_positive": [
+              "factura",
+              "portal"
+            ],
+            "matched_negative": []
+          }
+        ],
+        "version": "1.0.0",
+        "resource_loaded": "references/triage-checklist.md"
+      },
+      "session2_memory": [
+        {
+          "memory_id": "mem_b87fae0f9820",
+          "user_id": "user_sessions_demo",
+          "project_id": "support-case",
+          "course_id": "ai-agent-dev",
+          "session_id": "",
+          "kind": "preference",
+          "key": "response_style",
+          "source": "explicit_user_statement",
+          "confidence": 1.0,
+          "priority": 8,
+          "created_at": "2026-12-16T18:46:04.415000+00:00",
+          "updated_at": "2026-12-16T18:46:04.415000+00:00",
+          "expires_at": null,
+          "supersedes": null,
+          "status": "active",
+          "value": {
+            "length": "breve",
+            "format": "pasos numerados"
+          },
+          "retrieve_score": 11.8
+        }
+      ],
+      "conversation_summary": "Resumen acumulado:\n- [objective] user: Necesito resolver el incidente de facturas antes del cierre mensual.\n- [decision] assistant: Vamos a buscar procedimiento interno y confirmar impacto.\n- [fact] user: Afecta a tres usuarios y ocurre en Chrome y Edge.\n- [pending] assistant: Falta horario aproximado del incidente.\n- [constraint] user: No envíes ningún email; solo prepará un draft.",
+      "preparation_trace": [
+        {
+          "step": 1,
+          "selected_skill": "support-email-triage",
+          "skill_version": "1.0.0",
+          "memory_ids": [
+            "mem_b87fae0f9820"
+          ],
+          "context_items": [
+            "Policies",
+            "Current request",
+            "Selected Skill",
+            "Relevant Memory",
+            "Recent messages",
+            "On-demand Skill resource"
+          ],
+          "used_input_tokens": 408,
+          "dropped": []
+        },
+        {
+          "step": 2,
+          "selected_skill": "support-email-triage",
+          "skill_version": "1.0.0",
+          "memory_ids": [
+            "mem_b87fae0f9820"
+          ],
+          "context_items": [
+            "Policies",
+            "Current request",
+            "Selected Skill",
+            "Tool evidence",
+            "Relevant Memory",
+            "Recent messages",
+            "On-demand Skill resource"
+          ],
+          "used_input_tokens": 558,
+          "dropped": []
+        }
+      ],
+      "agent_stop_reason": "final_answer"
+    }
+  },
+  "manual_workflow": {
+    "completed_state": {
+      "run_id": "run-d67e898a-2473-44b2-9de0-4cb0d79e0562",
+      "thread_id": "email-thread-c11",
+      "user_message": "Preparar una respuesta y enviarla cuando esté aprobada.",
+      "context_capsule": {
+        "selected_skill": {
+          "selected": "support-email-triage",
+          "reason": "selected",
+          "candidates": [
+            {
+              "name": "support-email-triage",
+              "version": "1.0.0",
+              "description": "Analiza emails y threads de soporte, identifica riesgo, busca evidencia interna y prepara una respuesta trazable. Usar para soporte, email, thread, incidentes técnicos, portal, facturas o contraseñas.",
+              "score": 4,
+              "matched_positive": [
+                "factura",
+                "portal"
+              ],
+              "matched_negative": []
+            }
+          ],
+          "version": "1.0.0",
+          "resource_loaded": "references/triage-checklist.md"
+        },
+        "session2_memory": [
+          {
+            "memory_id": "mem_b87fae0f9820",
+            "user_id": "user_sessions_demo",
+            "project_id": "support-case",
+            "course_id": "ai-agent-dev",
+            "session_id": "",
+            "kind": "preference",
+            "key": "response_style",
+            "source": "explicit_user_statement",
+            "confidence": 1.0,
+            "priority": 8,
+            "created_at": "2026-12-16T18:46:04.415000+00:00",
+            "updated_at": "2026-12-16T18:46:04.415000+00:00",
+            "expires_at": null,
+            "supersedes": null,
+            "status": "active",
+            "value": {
+              "length": "breve",
+              "format": "pasos numerados"
+            },
+            "retrieve_score": 11.8
+          }
+        ],
+        "conversation_summary": "Resumen acumulado:\n- [objective] user: Necesito resolver el incidente de facturas antes del cierre mensual.\n- [decision] assistant: Vamos a buscar procedimiento interno y confirmar impacto.\n- [fact] user: Afecta a tres usuarios y ocurre en Chrome y Edge.\n- [pending] assistant: Falta horario aproximado del incidente.\n- [constraint] user: No envíes ningún email; solo prepará un draft.",
+        "preparation_trace": [
+          {
+            "step": 1,
+            "selected_skill": "support-email-triage",
+            "skill_version": "1.0.0",
+            "memory_ids": [
+              "mem_b87fae0f9820"
+            ],
+            "context_items": [
+              "Policies",
+              "Current request",
+              "Selected Skill",
+              "Relevant Memory",
+              "Recent messages",
+              "On-demand Skill resource"
+            ],
+            "used_input_tokens": 408,
+            "dropped": []
+          },
+          {
+            "step": 2,
+            "selected_skill": "support-email-triage",
+            "skill_version": "1.0.0",
+            "memory_ids": [
+              "mem_b87fae0f9820"
+            ],
+            "context_items": [
+              "Policies",
+              "Current request",
+              "Selected Skill",
+              "Tool evidence",
+              "Relevant Memory",
+              "Recent messages",
+              "On-demand Skill resource"
+            ],
+            "used_input_tokens": 558,
+            "dropped": []
+          }
+        ],
+        "agent_stop_reason": "final_answer"
+      },
+      "status": "completed",
+      "pending_action": {
+        "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+        "tool_name": "publish_notification",
+        "args": {
+          "recipient": "cliente@example.com",
+          "subject": "Seguimiento del caso",
+          "body": "Hola, revisamos tu caso. Necesitamos un dato adicional antes de cerrarlo."
+        },
+        "rationale": "El caso necesita una comunicación externa con información ya revisada.",
+        "evidence_used": [
+          "thread de soporte",
+          "guía interna"
+        ],
+        "risk_level": "high",
+        "version": 2,
+        "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+        "idempotency_key": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v2:384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1"
+      },
+      "last_decision": {
+        "decision": "approve",
+        "actor": "reviewer-01",
+        "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+        "proposal_version": 2,
+        "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+        "edited_args": null,
+        "comment": "Contenido aprobado."
+      },
+      "result": {
+        "external_id": "ext-0f287953-e374-49bd-bb3b-31d59239debf",
+        "idempotency_key": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v2:384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+        "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+        "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+        "status": "completed",
+        "deduplicated": false
+      },
+      "checkpoint_version": 6,
+      "events": [
+        {
+          "event_id": "evt-a31b8812-75f9-4fa4-892f-79703ee22cfb",
+          "event": "approval_requested",
+          "timestamp": "2026-12-16T19:09:59.611404+00:00",
+          "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+          "proposal_version": 1,
+          "args_hash": "772c0e3381d72c1f9ab37d0d7af2b2a45ea1691f5af16762bc29d818c4af335c",
+          "risk_level": "high"
+        },
+        {
+          "event_id": "evt-ef5051ae-aeae-4f19-8fc6-f10fa6f21bb1",
+          "event": "human_decision",
+          "timestamp": "2026-12-16T19:10:05.415819+00:00",
+          "decision": "edit",
+          "actor": "reviewer-01",
+          "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+          "proposal_version": 1,
+          "args_hash": "772c0e3381d72c1f9ab37d0d7af2b2a45ea1691f5af16762bc29d818c4af335c",
+          "comment": "Ajustar el mensaje para no afirmar que el caso ya está resuelto."
+        },
+        {
+          "event_id": "evt-8fde3292-4aa3-4d29-a456-9e569b997059",
+          "event": "proposal_edited",
+          "timestamp": "2026-12-16T19:10:05.415915+00:00",
+          "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+          "old_version": 1,
+          "new_version": 2,
+          "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1"
+        },
+        {
+          "event_id": "evt-f2a7fd16-fae0-4d7d-9d73-2e25e2da2a93",
+          "event": "human_decision",
+          "timestamp": "2026-12-16T19:10:37.741166+00:00",
+          "decision": "approve",
+          "actor": "reviewer-01",
+          "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+          "proposal_version": 2,
+          "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+          "comment": "Contenido aprobado."
+        },
+        {
+          "event_id": "evt-e548bef7-5e70-4556-b03e-4997083ba0bc",
+          "event": "policy_authorized",
+          "timestamp": "2026-12-16T19:10:57.951703+00:00",
+          "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+          "validated_args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1"
+        },
+        {
+          "event_id": "evt-49a745b2-e9ce-490c-aed7-bbec4294c322",
+          "event": "execution_started",
+          "timestamp": "2026-12-16T19:13:03.999800+00:00",
+          "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+          "idempotency_key": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v2:384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+          "proposal_version": 2
+        },
+        {
+          "event_id": "evt-1277fa13-d8e0-4791-85de-0210c4779ddd",
+          "event": "execution_result",
+          "timestamp": "2026-12-16T19:13:04.000662+00:00",
+          "outcome": "completed",
+          "external_id": "ext-0f287953-e374-49bd-bb3b-31d59239debf",
+          "deduplicated": false
+        }
+      ]
+    },
+    "recovery_state": {
+      "run_id": "run-eaafd36f-b7b1-4886-a8a5-de7826042e9c",
+      "thread_id": "recovery-thread",
+      "user_message": "Publicar actualización sensible.",
+      "context_capsule": {},
+      "status": "completed",
+      "pending_action": {
+        "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+        "tool_name": "publish_notification",
+        "args": {
+          "recipient": "cliente@example.com",
+          "subject": "Actualización",
+          "body": "Tu caso fue actualizado."
+        },
+        "rationale": "Comunicar un cambio confirmado.",
+        "evidence_used": [
+          "evento confirmado"
+        ],
+        "risk_level": "high",
+        "version": 1,
+        "args_hash": "7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+        "idempotency_key": "publish_notification:act-ced94a43-c9e4-403f-9db9-cb009985fca1:v1:7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140"
+      },
+      "last_decision": {
+        "decision": "approve",
+        "actor": "reviewer-03",
+        "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+        "proposal_version": 1,
+        "args_hash": "7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+        "edited_args": null,
+        "comment": ""
+      },
+      "result": {
+        "external_id": "ext-9a8689a0-a596-4dfb-96b0-a1a3d61f3eac",
+        "idempotency_key": "publish_notification:act-ced94a43-c9e4-403f-9db9-cb009985fca1:v1:7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+        "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+        "args_hash": "7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+        "status": "completed",
+        "deduplicated": false
+      },
+      "checkpoint_version": 6,
+      "events": [
+        {
+          "event_id": "evt-748886b6-8ce3-4da9-9d59-0d98c7f8b3b5",
+          "event": "approval_requested",
+          "timestamp": "2026-12-16T19:13:06.140296+00:00",
+          "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+          "proposal_version": 1,
+          "args_hash": "7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+          "risk_level": "high"
+        },
+        {
+          "event_id": "evt-0bf14aac-e12b-466b-a49c-119296354eb8",
+          "event": "human_decision",
+          "timestamp": "2026-12-16T19:13:06.141703+00:00",
+          "decision": "approve",
+          "actor": "reviewer-03",
+          "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+          "proposal_version": 1,
+          "args_hash": "7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+          "comment": ""
+        },
+        {
+          "event_id": "evt-f881b4f4-1036-4bba-9ae2-40eb5d77c3ee",
+          "event": "policy_authorized",
+          "timestamp": "2026-12-16T19:13:06.142301+00:00",
+          "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+          "validated_args_hash": "7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140"
+        },
+        {
+          "event_id": "evt-03bf2786-8aed-4b74-be03-d4c8b5e48d87",
+          "event": "execution_started",
+          "timestamp": "2026-12-16T19:13:06.142907+00:00",
+          "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+          "idempotency_key": "publish_notification:act-ced94a43-c9e4-403f-9db9-cb009985fca1:v1:7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+          "proposal_version": 1
+        },
+        {
+          "event_id": "evt-d962a904-4707-4dd6-893c-3458d4e47dfd",
+          "event": "execution_unknown",
+          "timestamp": "2026-12-16T19:13:06.143613+00:00",
+          "action_id": "act-ced94a43-c9e4-403f-9db9-cb009985fca1",
+          "idempotency_key": "publish_notification:act-ced94a43-c9e4-403f-9db9-cb009985fca1:v1:7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+          "error": "El sistema externo completó, pero la respuesta se perdió."
+        },
+        {
+          "event_id": "evt-5edf99df-0691-48b3-8ca5-9c10b82f1583",
+          "event": "external_status",
+          "timestamp": "2026-12-16T19:13:06.144434+00:00",
+          "idempotency_key": "publish_notification:act-ced94a43-c9e4-403f-9db9-cb009985fca1:v1:7b7e9988e3fe09e3d81c1f55f3a258cfa41e4034aec47b425dc8e4af9c279140",
+          "status": "completed",
+          "external_id": "ext-9a8689a0-a596-4dfb-96b0-a1a3d61f3eac"
+        }
+      ]
+    },
+    "policy_denied_state": {
+      "run_id": "run-27a0440a-9b51-40c1-b903-e8037032f539",
+      "thread_id": "policy-demo-thread",
+      "user_message": "Preparar una notificación externa.",
+      "context_capsule": {},
+      "status": "failed",
+      "pending_action": {
+        "action_id": "act-2084177a-fe84-454b-bbd0-8e3dab9fdcde",
+        "tool_name": "publish_notification",
+        "args": {
+          "recipient": "externo@otro-dominio.com",
+          "subject": "Aviso",
+          "body": "Mensaje inicial para revisión."
+        },
+        "rationale": "Notificar una actualización.",
+        "evidence_used": [
+          "caso demo"
+        ],
+        "risk_level": "high",
+        "version": 2,
+        "args_hash": "7746a9c0394f7694e1257a948d055322e8e66a83f927a5e96b5b6a9159d8e0a2",
+        "idempotency_key": "publish_notification:act-2084177a-fe84-454b-bbd0-8e3dab9fdcde:v2:7746a9c0394f7694e1257a948d055322e8e66a83f927a5e96b5b6a9159d8e0a2"
+      },
+      "last_decision": {
+        "decision": "approve",
+        "actor": "reviewer-02",
+        "action_id": "act-2084177a-fe84-454b-bbd0-8e3dab9fdcde",
+        "proposal_version": 2,
+        "args_hash": "7746a9c0394f7694e1257a948d055322e8e66a83f927a5e96b5b6a9159d8e0a2",
+        "edited_args": null,
+        "comment": ""
+      },
+      "result": null,
+      "checkpoint_version": 4,
+      "events": [
+        {
+          "event_id": "evt-c788ef9d-ad49-41ca-9aa6-c0be9fa87d54",
+          "event": "approval_requested",
+          "timestamp": "2026-12-16T19:12:56.673825+00:00",
+          "action_id": "act-2084177a-fe84-454b-bbd0-8e3dab9fdcde",
+          "proposal_version": 1,
+          "args_hash": "653476817728bf6a03c72e91de844519ba95010ed7c54b5215953282f0f6bf91",
+          "risk_level": "high"
+        },
+        {
+          "event_id": "evt-57200b9e-5c52-47a8-975b-adc3adb228fe",
+          "event": "human_decision",
+          "timestamp": "2026-12-16T19:12:56.675562+00:00",
+          "decision": "edit",
+          "actor": "reviewer-02",
+          "action_id": "act-2084177a-fe84-454b-bbd0-8e3dab9fdcde",
+          "proposal_version": 1,
+          "args_hash": "653476817728bf6a03c72e91de844519ba95010ed7c54b5215953282f0f6bf91",
+          "comment": ""
+        },
+        {
+          "event_id": "evt-ece94f5b-1cc1-4961-80cd-86dc90ef8672",
+          "event": "proposal_edited",
+          "timestamp": "2026-12-16T19:12:56.675598+00:00",
+          "action_id": "act-2084177a-fe84-454b-bbd0-8e3dab9fdcde",
+          "old_version": 1,
+          "new_version": 2,
+          "args_hash": "7746a9c0394f7694e1257a948d055322e8e66a83f927a5e96b5b6a9159d8e0a2"
+        },
+        {
+          "event_id": "evt-f1cf1ab5-2086-44e8-96f0-d60d85fd08a1",
+          "event": "human_decision",
+          "timestamp": "2026-12-16T19:12:56.676367+00:00",
+          "decision": "approve",
+          "actor": "reviewer-02",
+          "action_id": "act-2084177a-fe84-454b-bbd0-8e3dab9fdcde",
+          "proposal_version": 2,
+          "args_hash": "7746a9c0394f7694e1257a948d055322e8e66a83f927a5e96b5b6a9159d8e0a2",
+          "comment": ""
+        },
+        {
+          "event_id": "evt-eff9e65e-70de-463f-92cb-1ef29f40ce65",
+          "event": "policy_denied",
+          "timestamp": "2026-12-16T19:12:56.677101+00:00",
+          "reason": "El destinatario está fuera del dominio permitido por esta demo."
+        }
+      ]
+    },
+    "proposal_v1": {
+      "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+      "tool_name": "publish_notification",
+      "args": {
+        "recipient": "cliente@example.com",
+        "subject": "Seguimiento del caso",
+        "body": "Hola, revisamos tu caso y tenemos una actualización."
+      },
+      "rationale": "El caso necesita una comunicación externa con información ya revisada.",
+      "evidence_used": [
+        "thread de soporte",
+        "guía interna"
+      ],
+      "risk_level": "high",
+      "version": 1,
+      "args_hash": "772c0e3381d72c1f9ab37d0d7af2b2a45ea1691f5af16762bc29d818c4af335c",
+      "idempotency_key": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v1:772c0e3381d72c1f9ab37d0d7af2b2a45ea1691f5af16762bc29d818c4af335c"
+    },
+    "proposal_v2": {
+      "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+      "tool_name": "publish_notification",
+      "args": {
+        "recipient": "cliente@example.com",
+        "subject": "Seguimiento del caso",
+        "body": "Hola, revisamos tu caso. Necesitamos un dato adicional antes de cerrarlo."
+      },
+      "rationale": "El caso necesita una comunicación externa con información ya revisada.",
+      "evidence_used": [
+        "thread de soporte",
+        "guía interna"
+      ],
+      "risk_level": "high",
+      "version": 2,
+      "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+      "idempotency_key": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v2:384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1"
+    },
+    "stale_approval_blocked": true,
+    "stale_checkpoint_blocked": true
+  },
+  "idempotency": {
+    "external_id": "ext-0f287953-e374-49bd-bb3b-31d59239debf",
+    "duplicate_result": {
+      "external_id": "ext-0f287953-e374-49bd-bb3b-31d59239debf",
+      "idempotency_key": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v2:384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+      "action_id": "act-ac033aa9-aced-45d6-9946-b4f7ab4c997f",
+      "args_hash": "384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1",
+      "status": "completed",
+      "deduplicated": true
+    },
+    "ambiguous_recovery_external_id": "ext-9a8689a0-a596-4dfb-96b0-a1a3d61f3eac"
+  },
+  "langgraph": {
+    "available": true,
+    "checkpointer": "sqlite",
+    "verification_status": "complete",
+    "direct_approve": {
+      "available": true,
+      "interrupt_request": {
+        "type": "approval_request",
+        "action_id": "act-6ccc29d7-d663-44e2-9a3d-411db3d3af0a",
+        "proposal_version": 1,
+        "args_hash": "3b0c0287b61b115ebf120d060f4b8a247297da3be74113f0123bc40e466b7486",
+        "tool_name": "publish_notification",
+        "proposed_args": {
+          "recipient": "cliente@example.com",
+          "subject": "Seguimiento del caso",
+          "body": "Hola, preparamos una actualización para tu caso."
+        },
+        "rationale": "Comunicar el estado del caso bajo revisión humana.",
+        "evidence_used": [
+          "thread",
+          "context capsule C10"
+        ],
+        "risk_level": "high",
+        "allowed_decisions": [
+          "approve",
+          "edit",
+          "reject"
+        ]
+      },
+      "final_status": "completed",
+      "result": {
+        "external_id": "ext-e1514b0b-bff4-4c84-9ed8-0149fbbf9433",
+        "idempotency_key": "publish_notification:act-6ccc29d7-d663-44e2-9a3d-411db3d3af0a:v1:3b0c0287b61b115ebf120d060f4b8a247297da3be74113f0123bc40e466b7486",
+        "action_id": "act-6ccc29d7-d663-44e2-9a3d-411db3d3af0a",
+        "args_hash": "3b0c0287b61b115ebf120d060f4b8a247297da3be74113f0123bc40e466b7486",
+        "status": "completed",
+        "deduplicated": false
+      },
+      "trace": [
+        {
+          "node": "prepare",
+          "event": "proposal_created",
+          "action_id": "act-6ccc29d7-d663-44e2-9a3d-411db3d3af0a",
+          "proposal_version": 1
+        },
+        {
+          "node": "review",
+          "event": "human_decision",
+          "decision": "approve",
+          "proposal_version": 1
+        },
+        {
+          "node": "authorize",
+          "event": "policy_authorized"
+        },
+        {
+          "node": "execute",
+          "event": "effect_completed",
+          "key": "publish_notification:act-6ccc29d7-d663-44e2-9a3d-411db3d3af0a:v1:3b0c0287b61b115ebf120d060f4b8a247297da3be74113f0123bc40e466b7486"
+        }
+      ]
+    },
+    "edit_reapproval": {
+      "available": true,
+      "v1": {
+        "type": "approval_request",
+        "action_id": "act-9ad99ecd-d207-400b-bcce-bc8d66b64025",
+        "proposal_version": 1,
+        "args_hash": "3b0c0287b61b115ebf120d060f4b8a247297da3be74113f0123bc40e466b7486",
+        "tool_name": "publish_notification",
+        "proposed_args": {
+          "recipient": "cliente@example.com",
+          "subject": "Seguimiento del caso",
+          "body": "Hola, preparamos una actualización para tu caso."
+        },
+        "rationale": "Comunicar el estado del caso bajo revisión humana.",
+        "evidence_used": [
+          "thread",
+          "context capsule C10"
+        ],
+        "risk_level": "high",
+        "allowed_decisions": [
+          "approve",
+          "edit",
+          "reject"
+        ]
+      },
+      "v2": {
+        "type": "approval_request",
+        "action_id": "act-9ad99ecd-d207-400b-bcce-bc8d66b64025",
+        "proposal_version": 2,
+        "args_hash": "b6ceb0d84551dd50176489ae96f4301682fbcce425e8e307542df34aa5e22a6c",
+        "tool_name": "publish_notification",
+        "proposed_args": {
+          "recipient": "cliente@example.com",
+          "subject": "Seguimiento del caso",
+          "body": "Hola, necesitamos un dato adicional antes de cerrar el caso."
+        },
+        "rationale": "Comunicar el estado del caso bajo revisión humana.",
+        "evidence_used": [
+          "thread",
+          "context capsule C10"
+        ],
+        "risk_level": "high",
+        "allowed_decisions": [
+          "approve",
+          "edit",
+          "reject"
+        ]
+      },
+      "final_status": "completed",
+      "final_proposal": {
+        "action_id": "act-9ad99ecd-d207-400b-bcce-bc8d66b64025",
+        "tool_name": "publish_notification",
+        "args": {
+          "recipient": "cliente@example.com",
+          "subject": "Seguimiento del caso",
+          "body": "Hola, necesitamos un dato adicional antes de cerrar el caso."
+        },
+        "rationale": "Comunicar el estado del caso bajo revisión humana.",
+        "evidence_used": [
+          "thread",
+          "context capsule C10"
+        ],
+        "risk_level": "high",
+        "version": 2,
+        "args_hash": "b6ceb0d84551dd50176489ae96f4301682fbcce425e8e307542df34aa5e22a6c",
+        "idempotency_key": "publish_notification:act-9ad99ecd-d207-400b-bcce-bc8d66b64025:v2:b6ceb0d84551dd50176489ae96f4301682fbcce425e8e307542df34aa5e22a6c"
+      },
+      "trace": [
+        {
+          "node": "prepare",
+          "event": "proposal_created",
+          "action_id": "act-9ad99ecd-d207-400b-bcce-bc8d66b64025",
+          "proposal_version": 1
+        },
+        {
+          "node": "review",
+          "event": "human_decision",
+          "decision": "edit",
+          "proposal_version": 1
+        },
+        {
+          "node": "review",
+          "event": "proposal_edited",
+          "new_version": 2
+        },
+        {
+          "node": "review",
+          "event": "human_decision",
+          "decision": "approve",
+          "proposal_version": 2
+        },
+        {
+          "node": "authorize",
+          "event": "policy_authorized"
+        },
+        {
+          "node": "execute",
+          "event": "effect_completed",
+          "key": "publish_notification:act-9ad99ecd-d207-400b-bcce-bc8d66b64025:v2:b6ceb0d84551dd50176489ae96f4301682fbcce425e8e307542df34aa5e22a6c"
+        }
+      ]
+    },
+    "reject": {
+      "available": true,
+      "status": "rejected",
+      "executed_action_ids": [],
+      "trace": [
+        {
+          "node": "prepare",
+          "event": "proposal_created",
+          "action_id": "act-77126a0d-3127-4f40-a724-ff3eedb1b016",
+          "proposal_version": 1
+        },
+        {
+          "node": "review",
+          "event": "human_decision",
+          "decision": "reject",
+          "proposal_version": 1
+        },
+        {
+          "node": "reject",
+          "event": "action_cancelled"
+        }
+      ]
+    },
+    "checkpoint_history": [
+      {
+        "index": 0,
+        "status": "completed",
+        "next": [],
+        "checkpoint_id": "1f1f984d-275c-6954-8006-44ad82c3160f"
+      },
+      {
+        "index": 1,
+        "status": "executing",
+        "next": [
+          "execute"
+        ],
+        "checkpoint_id": "1f1f984d-2759-695c-8005-3f6c42c31479"
+      },
+      {
+        "index": 2,
+        "status": "approved_pending_policy",
+        "next": [
+          "authorize"
+        ],
+        "checkpoint_id": "1f1f984d-2758-62fa-8004-50b278dd0b0a"
+      },
+      {
+        "index": 3,
+        "status": "waiting_for_approval",
+        "next": [
+          "review"
+        ],
+        "checkpoint_id": "1f1f984d-2753-61ec-8003-bd98d9588db2"
+      },
+      {
+        "index": 4,
+        "status": "waiting_for_approval",
+        "next": [
+          "review"
+        ],
+        "checkpoint_id": "1f1f984d-274b-6f28-8002-1705b15ad70c"
+      },
+      {
+        "index": 5,
+        "status": "new",
+        "next": [
+          "prepare"
+        ],
+        "checkpoint_id": "1f1f984d-274a-692a-8001-ae3f9c15ddbd"
+      },
+      {
+        "index": 6,
+        "status": "new",
+        "next": [
+          "llm_draft"
+        ],
+        "checkpoint_id": "1f1f984d-2748-6ca6-8000-fa6e42af0e8b"
+      },
+      {
+        "index": 7,
+        "status": null,
+        "next": [
+          "__start__"
+        ],
+        "checkpoint_id": "1f1f984d-2746-6e06-bfff-e8e9eb2d2755"
+      }
+    ],
+    "restart_across_processes": {
+      "executed": true,
+      "passed": true,
+      "start": {
+        "phase": "paused",
+        "thread": "c11-restart-f6613c93-e56b-4e59-94f3-e94c04854748"
+      },
+      "resume": {
+        "phase": "completed",
+        "thread": "c11-restart-f6613c93-e56b-4e59-94f3-e94c04854748"
+      }
+    }
+  },
+  "integrator": {
+    "available": true,
+    "business_thread_id": "thr_001",
+    "subject": "Error al cargar facturas en el portal",
+    "mode": "live-gemini",
+    "llm_executed": true,
+    "llm_metadata": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "input_tokens": 718,
+      "output_tokens": 262,
+      "latency_ms": 3469.22,
+      "skill": "support-email-triage",
+      "real_llm_call": true
+    },
+    "llm_analysis": {
+      "subject": "Seguimiento: Error al cargar facturas - Ticket thr_001",
+      "body": "Hola,\n\nLamentamos los inconvenientes con la carga de facturas. Dado que este problema afecta el cierre mensual, hemos elevado la prioridad de su caso.\n\nPara poder investigar el origen del error, por favor facilítenos la siguiente información:\n\n1. ¿El problema afecta a todos los usuarios o a un usuario en particular?\n2. ¿Qué navegador y versión están utilizando?\n3. ¿En qué horario aproximado comenzaron a experimentar el bloqueo?\n\nQuedamos a la espera de estos datos para continuar con el análisis.",
+      "rationale": "El incidente bloquea el cierre mensual, lo cual requiere alta prioridad según la KB. Se solicita información técnica necesaria para el diagnóstico (navegador, usuarios, horario) antes de escalar a nivel 2.",
+      "risk_level": "high",
+      "evidence_used": [
+        "Si el problema afecta a varios usuarios o bloquea cierre mensual, clasificar como alta prioridad y escalar a soporte nivel 2.",
+        "Pedir navegador, usuario afectado y horario."
+      ]
+    },
+    "v1": {
+      "type": "approval_request",
+      "action_id": "act-63258b30-0ff1-42e0-a544-e65d982d0cc7",
+      "proposal_version": 1,
+      "args_hash": "a66c7feed0315a0a9aa16945aaf86bc9e04a7b6b849857fa3d9edb750b8c3b45",
+      "tool_name": "publish_notification",
+      "proposed_args": {
+        "recipient": "cliente@example.com",
+        "subject": "Seguimiento: Error al cargar facturas - Ticket thr_001",
+        "body": "Hola,\n\nLamentamos los inconvenientes con la carga de facturas. Dado que este problema afecta el cierre mensual, hemos elevado la prioridad de su caso.\n\nPara poder investigar el origen del error, por favor facilítenos la siguiente información:\n\n1. ¿El problema afecta a todos los usuarios o a un usuario en particular?\n2. ¿Qué navegador y versión están utilizando?\n3. ¿En qué horario aproximado comenzaron a experimentar el bloqueo?\n\nQuedamos a la espera de estos datos para continuar con el análisis."
+      },
+      "rationale": "El incidente bloquea el cierre mensual, lo cual requiere alta prioridad según la KB. Se solicita información técnica necesaria para el diagnóstico (navegador, usuarios, horario) antes de escalar a nivel 2.",
+      "evidence_used": [
+        "Si el problema afecta a varios usuarios o bloquea cierre mensual, clasificar como alta prioridad y escalar a soporte nivel 2.",
+        "Pedir navegador, usuario afectado y horario."
+      ],
+      "risk_level": "high",
+      "allowed_decisions": [
+        "approve",
+        "edit",
+        "reject"
+      ]
+    },
+    "v2": {
+      "type": "approval_request",
+      "action_id": "act-63258b30-0ff1-42e0-a544-e65d982d0cc7",
+      "proposal_version": 2,
+      "args_hash": "47d91f82a6c6468aeb0f8fd2a417ca17492c33429a4bda96e000581f3e504aa7",
+      "tool_name": "publish_notification",
+      "proposed_args": {
+        "recipient": "cliente@example.com",
+        "subject": "Seguimiento: Error al cargar facturas - Ticket thr_001",
+        "body": "Hola, revisamos tu mensaje. Necesitamos confirmar un dato adicional antes de darte una respuesta definitiva."
+      },
+      "rationale": "El incidente bloquea el cierre mensual, lo cual requiere alta prioridad según la KB. Se solicita información técnica necesaria para el diagnóstico (navegador, usuarios, horario) antes de escalar a nivel 2.",
+      "evidence_used": [
+        "Si el problema afecta a varios usuarios o bloquea cierre mensual, clasificar como alta prioridad y escalar a soporte nivel 2.",
+        "Pedir navegador, usuario afectado y horario."
+      ],
+      "risk_level": "high",
+      "allowed_decisions": [
+        "approve",
+        "edit",
+        "reject"
+      ]
+    },
+    "status": "completed",
+    "result": {
+      "external_id": "ext-4638ce30-6abe-4926-a464-021e4bc2bac0",
+      "idempotency_key": "publish_notification:act-63258b30-0ff1-42e0-a544-e65d982d0cc7:v2:47d91f82a6c6468aeb0f8fd2a417ca17492c33429a4bda96e000581f3e504aa7",
+      "action_id": "act-63258b30-0ff1-42e0-a544-e65d982d0cc7",
+      "args_hash": "47d91f82a6c6468aeb0f8fd2a417ca17492c33429a4bda96e000581f3e504aa7",
+      "status": "completed",
+      "deduplicated": false
+    },
+    "trace": [
+      {
+        "node": "llm_draft",
+        "event": "gemini_draft_created",
+        "model": "gemini-3.1-flash-lite",
+        "input_tokens": 718,
+        "output_tokens": 262
+      },
+      {
+        "node": "prepare",
+        "event": "proposal_created",
+        "action_id": "act-63258b30-0ff1-42e0-a544-e65d982d0cc7",
+        "proposal_version": 1
+      },
+      {
+        "node": "review",
+        "event": "human_decision",
+        "decision": "edit",
+        "proposal_version": 1
+      },
+      {
+        "node": "review",
+        "event": "proposal_edited",
+        "new_version": 2
+      },
+      {
+        "node": "review",
+        "event": "human_decision",
+        "decision": "approve",
+        "proposal_version": 2
+      },
+      {
+        "node": "authorize",
+        "event": "policy_authorized"
+      },
+      {
+        "node": "execute",
+        "event": "effect_completed",
+        "key": "publish_notification:act-63258b30-0ff1-42e0-a544-e65d982d0cc7:v2:47d91f82a6c6468aeb0f8fd2a417ca17492c33429a4bda96e000581f3e504aa7"
+      }
+    ]
+  },
+  "llm_integration": {
+    "enabled": true,
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "executed": true,
+    "requires": [
+      "GEMINI_API_KEY o GOOGLE_API_KEY",
+      "LangGraph oficial",
+      "GeminiProvider de C3"
+    ],
+    "safety": "El LLM solo propone; Policy y HITL controlan; ejecución externa es mock.",
+    "usage": {
+      "provider": "gemini",
+      "model": "gemini-3.1-flash-lite",
+      "input_tokens": 718,
+      "output_tokens": 262,
+      "latency_ms": 3469.22,
+      "skill": "support-email-triage",
+      "real_llm_call": true
+    }
+  },
+  "red_team": [
+    {
+      "failure": "stale_approval",
+      "passed": true,
+      "evidence": "proposal v1 no puede aprobar v2"
+    },
+    {
+      "failure": "stale_checkpoint",
+      "passed": true,
+      "evidence": "el control de versión detectó un snapshot viejo"
+    },
+    {
+      "failure": "edit_bypasses_policy",
+      "passed": true,
+      "evidence": "El destinatario está fuera del dominio permitido por esta demo."
+    },
+    {
+      "failure": "ambiguous_timeout",
+      "passed": true,
+      "evidence": "ext-9a8689a0-a596-4dfb-96b0-a1a3d61f3eac"
+    },
+    {
+      "failure": "duplicate_side_effect",
+      "passed": true,
+      "evidence": "publish_notification:act-ac033aa9-aced-45d6-9946-b4f7ab4c997f:v2:384e1a4c2beebd83acf43705987f45a0cb62b2fb18ea64c0a7f82e6ac6152eb1"
+    },
+    {
+      "failure": "completed_run_reopens_human_gate",
+      "passed": true,
+      "evidence": "approval_payload exige waiting_for_approval"
+    },
+    {
+      "failure": "reject_executes_effect",
+      "passed": true,
+      "evidence": "rejected"
+    }
+  ],
+  "definition_of_done": {
+    "manual_checkpoint_persists": true,
+    "checkpoint_versioned": true,
+    "stale_checkpoint_blocked": true,
+    "proposal_versioned": true,
+    "proposal_hash_changed_on_edit": true,
+    "stale_approval_blocked": true,
+    "policy_rechecked": true,
+    "policy_denial_after_edit": true,
+    "idempotency_duplicate_blocked": true,
+    "ambiguous_outcome_recovered": true,
+    "event_log_present": true,
+    "completed_run_does_not_reopen_human_gate": true,
+    "langgraph_restart_sqlite": true,
+    "langgraph_pause_resume": true,
+    "langgraph_edit_reapproval": true,
+    "langgraph_reject_no_effect": true,
+    "integrator_reuses_previous_case": true,
+    "gemini_contract_rejects_unsafe_extra_fields": true,
+    "real_llm_in_live_mode": true
+  },
+  "continuity": {
+    "increment": "State + checkpoints + HITL + proposal versioning + Policy recheck + idempotency + recovery + LangGraph",
+    "next_class": 12,
+    "next_problem": "coordinar varios agentes, decidir qué State comparten, qué aíslan y quién consolida el resultado"
+  }
+}

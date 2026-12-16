@@ -1,0 +1,4 @@
+[
+  {"input":"El portal no permite cargar facturas y bloquea el cierre", "expected":"Alta; requiere escalamiento"},
+  {"input":"¿Cómo puedo cambiar mi contraseña?", "expected":"Media; pedir datos mínimos"}
+]

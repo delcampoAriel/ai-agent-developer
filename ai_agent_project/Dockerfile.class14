@@ -1,0 +1,11 @@
+FROM python:3.12-slim
+WORKDIR /app
+COPY requirements-class14.txt /app/
+RUN pip install --no-cache-dir -r requirements-class14.txt
+COPY src/ /app/src/
+COPY data/mock_gmail/ /app/data/mock_gmail/
+COPY streamlit_app.py /app/
+ENV PYTHONPATH=/app/src C14_PROJECT_DIR=/app
+RUN mkdir -p /app/runtime
+# Sólo 1 worker: JsonCheckpointStore es una implementación didáctica.
+CMD ["uvicorn", "ai_agent_course.class14_api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1"]
